@@ -7,9 +7,9 @@
       ref="bgLayer"
       class="absolute inset-0 flex items-center justify-center opacity-[0.07] pointer-events-none overflow-hidden will-change-transform"
     >
-      <h1 class="text-[20vw] md:text-[12vw] font-serif font-bold text-transparent tracking-tighter whitespace-nowrap" style="-webkit-text-stroke: 2px var(--text-primary);">
+      <div aria-hidden="true" class="text-[20vw] md:text-[12vw] font-serif font-bold text-transparent tracking-tighter whitespace-nowrap" style="-webkit-text-stroke: 2px var(--text-primary);">
         DEVELOPER
-      </h1>
+      </div>
     </div>
 
     <!-- Midground Layer (0.6x) -->
@@ -17,7 +17,7 @@
       ref="midLayer"
       class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden will-change-transform"
     >
-      <div class="w-full max-w-7xl px-6 flex justify-between items-end h-full pb-20 md:pb-32">
+      <div class="w-full max-w-7xl px-6 flex justify-between items-end h-full pb-28 md:pb-32">
         <div class="text-text-muted font-sans tracking-widest uppercase text-xs md:text-sm">
           Portfolio ©2026
         </div>
@@ -43,13 +43,13 @@
 
       <div class="overflow-hidden">
         <p ref="subtitle" class="text-lg md:text-2xl text-text-muted font-sans font-light translate-y-full max-w-lg mx-auto">
-          Crafting digital experiences with depth, motion, and intention.
+          Full-stack developer building web and mobile apps, based in Belgium.
         </p>
       </div>
 
       <div class="mt-16 overflow-hidden">
         <div ref="buttonContainer" class="translate-y-full">
-          <a href="#about-me" class="group relative inline-flex items-center justify-center px-10 py-5 font-sans tracking-widest uppercase text-sm text-bg-primary bg-text-primary rounded-full overflow-hidden transition-transform hover:scale-105 duration-300">
+          <a href="#projects" class="group relative inline-flex items-center justify-center px-10 py-5 font-sans tracking-widest uppercase text-sm text-bg-primary bg-text-primary rounded-full overflow-hidden transition-transform hover:scale-105 duration-300">
             <span class="relative z-10 font-bold">Explore Work</span>
             <div class="absolute inset-0 bg-text-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
           </a>
