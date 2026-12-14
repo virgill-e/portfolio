@@ -68,6 +68,26 @@ html {
     --app-100vh: 100svh;
 }
 
+/* Map-label halo: a thin ring of paper colour around every glyph, as on survey maps, so contour
+   lines from the background shader break around text instead of running through it. Invisible
+   wherever nothing sits behind the text. */
+body {
+    text-shadow:
+        0 0 1px var(--bg-primary),
+        0 0 2px var(--bg-primary),
+        0 0 3px var(--bg-primary);
+}
+/* No halo where text sits on a solid fill (CTA hover sweep, selection): it would only blur it. */
+.bp-cta:hover,
+.bp-cta:focus-visible,
+.plate-cta:hover,
+.plate-cta:focus-visible,
+.err-cta:hover,
+.err-cta:focus-visible,
+::selection {
+    text-shadow: none;
+}
+
 /* Pinned viewport height: see plugins/viewport.client.ts. Some in-app browsers
    (Instagram, TikTok) resize their WebView frame natively when their own
    chrome hides/shows on scroll — a genuine viewport resize the svh/dvh spec

@@ -22,7 +22,7 @@
         <ul class="font-mono text-[11px] uppercase tracking-[0.14em]">
           <li v-for="s in socials" :key="s.label" class="border-t border-border-subtle last:border-b">
             <a :href="s.href" target="_blank" rel="noopener" class="social flex items-center justify-between py-3">
-              <span><span class="text-text-muted">{{ s.code }}</span>&nbsp; {{ s.label }}</span>
+              <span><span class="inline-block w-[1.5em] text-text-muted" aria-hidden="true">{{ s.code }}</span>&nbsp; {{ s.label }}</span>
               <svg class="social-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                 <path d="M2 8 8 2M3 2h5v5" stroke="currentColor" stroke-width="1.25" />
               </svg>
@@ -54,7 +54,7 @@ const email = 'virgile.bigare@gmail.com'
 const socials = [
   { code: 'GH', label: 'GitHub', href: 'https://github.com/virgill-e' },
   { code: 'IN', label: 'LinkedIn', href: 'https://www.linkedin.com/in/virgile-bigar%C3%A9/' },
-  { code: 'X', label: 'X / Twitter', href: 'https://x.com/virgill_e' },
+  { code: 'X', label: 'X', href: 'https://x.com/virgill_e' },
   { code: 'IG', label: 'Instagram', href: 'https://www.instagram.com/virgill_e/' },
 ]
 

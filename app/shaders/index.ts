@@ -92,8 +92,9 @@ void main() {
   float reveal = smoothstep(front, front - 0.2, r) * u_demReady;
   float wave = exp(-pow((r - front) * 16.0, 2.0)) * (1.0 - u_intro) * step(0.001, u_intro) * u_demReady;
 
-  // Cursor scanner.
-  float scan = smoothstep(0.3, 0.0, d) * u_mouseActive;
+  // Cursor scanner. Kept as a lens, not a spotlight: smaller radius, and it weakens once the
+  // hero is scrolled away so it never draws saturated lines under body copy.
+  float scan = smoothstep(0.2, 0.0, d) * u_mouseActive * mix(1.0, 0.45, clamp(u_scroll, 0.0, 1.0));
 
   // Blueprint paper: 1px dots on a 32px grid (CSS px).
   vec2 gp = mod(frag / u_dpr, 32.0);
@@ -105,7 +106,7 @@ void main() {
   vec3 col = u_bg;
   col = mix(col, u_ink, dotGrid * 0.07 * u_intro);
   col = mix(col, u_ink, lines * (1.0 - scan));
-  col = mix(col, u_accent, (minor * 0.75 + major) * scan * reveal);
+  col = mix(col, u_accent, (minor * 0.35 + major * 0.55) * scan * reveal);
   col = mix(col, u_accent, (minor + major) * wave);
   col += (hash(frag + fract(u_time)) - 0.5) * (2.0 / 255.0);
   outColor = vec4(col, 1.0);
