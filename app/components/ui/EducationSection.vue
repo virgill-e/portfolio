@@ -1,126 +1,45 @@
 <template>
-  <section
-    ref="sectionRef"
-    id="education"
-    class="w-full min-h-app-screen bg-transparent py-32 relative overflow-hidden transition-all duration-1000 ease-[cubic-bezier(0.76,0,0.24,1)]"
-    :style="{ clipPath: isVisible ? 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' : 'polygon(0 100%, 100% 100%, 100% 100%, 0 100%)' }"
-  >
-    <div class="w-full max-w-7xl mx-auto px-6 md:px-16 flex flex-col relative z-10">
+  <section ref="sectionRef" class="relative w-full px-5 py-28 md:px-10 md:py-40">
+    <UiSectionHeader index="02" label="Academic" title="Education" :meta="`${items.length} entries`" />
 
-      <!-- Title -->
-      <div class="mb-24 flex items-end justify-between border-b border-border-subtle pb-8">
-        <h2 class="text-5xl md:text-8xl font-serif font-bold text-text-primary tracking-tighter overflow-hidden">
-          <span ref="titleRef" class="block translate-y-full whitespace-nowrap">Education</span>
-        </h2>
-        <span class="hidden md:block text-text-muted font-sans tracking-widest uppercase text-sm">
-          01 // Academic
-        </span>
-      </div>
-
-      <!-- Timeline / List -->
-      <div class="flex flex-col w-full">
-        <div
-          v-for="(item, index) in educationItems"
-          :key="index"
-          class="edu-row group flex flex-col md:flex-row justify-between items-start md:items-center py-10 md:py-16 border-b border-border-subtle hover:border-text-primary/20 transition-colors duration-500 relative cursor-default"
-        >
-          <span class="edu-ghost-index hidden lg:block" aria-hidden="true">{{ pad(index + 1) }}</span>
-
-          <!-- Left side: Date & School -->
-          <div class="w-full md:w-1/2 flex flex-col md:flex-row gap-4 md:gap-16 items-start md:items-center mb-6 md:mb-0 relative z-10">
-            <span class="font-sans text-xs md:text-sm tracking-widest uppercase text-text-muted group-hover:text-text-secondary transition-colors w-32">
-              {{ item.year }}
-            </span>
-            <h3 class="font-serif text-3xl md:text-4xl text-text-primary group-hover:translate-x-4 transition-transform duration-500 ease-out">
-              {{ item.school }}
-            </h3>
-          </div>
-
-          <!-- Right side: Degree -->
-          <div class="w-full md:w-1/2 md:text-right relative z-10">
-            <p class="font-sans text-lg md:text-xl text-text-secondary font-light group-hover:text-text-primary transition-colors duration-500">
-              {{ item.degree }}
-            </p>
-          </div>
+    <ol>
+      <li v-for="(item, i) in items" :key="item.school" class="ledger-row">
+        <div class="ledger-rule bp-rule" />
+        <div class="ledger-body grid grid-cols-1 items-baseline gap-3 py-7 md:grid-cols-12 md:gap-8 md:py-10">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted md:col-span-2">
+            <span class="text-accent-primary">{{ String(i + 1).padStart(2, '0') }}</span>&nbsp; {{ item.year }}
+          </p>
+          <h3 class="ledger-title font-sans font-extrabold uppercase md:col-span-6">{{ item.school }}</h3>
+          <p class="text-base text-text-secondary md:col-span-4 md:text-right md:text-lg">{{ item.degree }}</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
+    <div class="ledger-rule bp-rule" />
   </section>
 </template>
 
-<script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
 
-const sectionRef = ref(null)
-const titleRef = ref(null)
-const isVisible = ref(false)
-
-const pad = (n) => String(n).padStart(2, '0')
-
-const educationItems = [
-  {
-    year: '2016 — 2021',
-    school: 'Institut Notre Dame',
-    degree: 'General of IT transition C.E.S.S.'
-  },
-  {
-    year: '2021 — 2025',
-    school: 'HELMo',
-    degree: 'Bachelor in Computer Science, App Dev'
-  }
+const items = [
+  { year: '2016 — 2021', school: 'Institut Notre Dame', degree: 'General of IT transition C.E.S.S.' },
+  { year: '2021 — 2025', school: 'HELMo', degree: 'Bachelor in Computer Science, App Dev' },
 ]
 
-let observer = null
+const sectionRef = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | undefined
 
 onMounted(() => {
-  const options = {
-    root: null,
-    rootMargin: '0px 0px -15% 0px',
-    threshold: 0
-  }
-
-  observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        isVisible.value = true
-        gsap.to(titleRef.value, { y: 0, duration: 1, delay: 0.3, ease: 'power4.out' })
-        // Unobserve after reveal to keep it visible
-        observer.unobserve(entry.target)
-      }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  ctx = gsap.context(() => {
+    gsap.utils.toArray<HTMLElement>('.ledger-row').forEach((row) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } })
+      tl.from(row.querySelector('.ledger-rule'), { scaleX: 0, duration: 1.1, ease: 'expo.inOut' })
+        .from(row.querySelector('.ledger-body')!.children, { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.3)
     })
-  }, options)
-
-  if (sectionRef.value) {
-    observer.observe(sectionRef.value)
-  }
+  }, sectionRef.value!)
 })
 
-onUnmounted(() => {
-  if (observer && sectionRef.value) {
-    observer.unobserve(sectionRef.value)
-  }
-})
+onBeforeUnmount(() => ctx?.revert())
 </script>
-
-<style scoped>
-.edu-ghost-index {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  translate: 0 -50%;
-  z-index: 0;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  font-weight: 700;
-  font-size: clamp(4rem, 8vw, 8rem);
-  line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.04;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-
-.edu-row:hover .edu-ghost-index {
-  opacity: 0.08;
-}
-</style>

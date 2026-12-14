@@ -1,195 +1,145 @@
 ---
 name: Virgile Bigaré — Portfolio
-description: A cinematic, editorial developer portfolio built on scroll-driven reveals and a single amber signal accent.
+description: A living-blueprint developer portfolio — survey-map WebGL background, a grotesk that breathes on its width axis, and monospace annotations.
 colors:
-  light-bg-cream: "#FEFAE0"
-  light-bg-cream-deep: "#f0ebd1"
-  light-bg-cream-tertiary: "#e6e2c3"
-  light-ink-forest: "#283618"
-  light-ink-olive: "#606c37"
-  signal-amber: "#DDA15E"
-  signal-amber-deep: "#BC6C25"
-  dark-bg-void: "#0a0a0a"
-  dark-bg-void-deep: "#09090b"
-  dark-bg-void-tertiary: "#18181b"
-  dark-ink-paper: "#f4f4f5"
-  dark-ink-mist: "#a1a1aa"
-  dark-accent-white: "#ffffff"
-  dark-accent-mist: "#d4d4d8"
-  overlay-hairline: "rgba(255,255,255,0.05)"
+  light-bg-paper: "#ecebe6"
+  light-bg-paper-2: "#e3e2dc"
+  light-bg-paper-3: "#d9d8d1"
+  light-ink: "#111110"
+  light-ink-2: "#3d3d3a"
+  light-ink-muted: "#64645e"
+  light-signal-cobalt: "#2a44f0"
+  light-hairline: "rgba(17,17,16,0.16)"
+  dark-bg-night: "#0c0d0f"
+  dark-bg-night-2: "#121316"
+  dark-bg-night-3: "#1a1b1f"
+  dark-ink: "#e9e9e4"
+  dark-ink-2: "#b8b8b2"
+  dark-ink-muted: "#8a8a85"
+  dark-signal-cobalt: "#7088ff"
+  dark-hairline: "rgba(233,233,228,0.14)"
 typography:
   display:
-    fontFamily: "ui-serif, Georgia, Cambria, Times New Roman, serif"
-    fontSize: "clamp(7rem, 12vw, 17rem)"
-    fontWeight: 700
-    lineHeight: 0.9
-    letterSpacing: "-0.05em"
-  headline:
-    fontFamily: "ui-serif, Georgia, Cambria, Times New Roman, serif"
-    fontSize: "clamp(2.25rem, 6vw, 4.5rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.05em"
+    fontFamily: "Archivo (variable, wdth 62–125, wght 300–900)"
+    fontWeight: 800
+    textTransform: uppercase
+    lineHeight: 0.8
+    letterSpacing: "-0.045em"
+    fontSize: "fit-to-width — e.g. min((100vw - 5rem) / 4.95, 31vh) for the hero name"
+  section-title:
+    fontFamily: "Archivo"
+    fontWeight: 800
+    fontSize: "clamp(3rem, 10vw, 9rem)"
+    lineHeight: 0.82
+  title:
+    fontFamily: "Archivo"
+    fontWeight: 800
+    fontSize: "clamp(2rem, 5vw, 5rem)"
+  statement:
+    fontFamily: "Archivo"
+    fontWeight: 400
+    fontSize: "clamp(1.5rem, 2.7vw, 2.75rem)"
+    lineHeight: 1.18
   body:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1rem, 1.5vw, 1.25rem)"
-    fontWeight: 300
+    fontFamily: "Archivo"
+    fontSize: "1rem–1.125rem"
     lineHeight: 1.625
-  label:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(9px, 1vw, 14px)"
-    fontWeight: 700
-    letterSpacing: "0.3em"
-  hud-label:
-    fontFamily: "Lato, system-ui, sans-serif"
-    fontSize: "clamp(10px, 1vw, 16px)"
-    fontWeight: 700
-    letterSpacing: "0.15em"
+  annotation:
+    fontFamily: "JetBrains Mono"
+    fontSize: "11px"
+    letterSpacing: "0.14em"
+    textTransform: uppercase
 rounded:
-  pill: "9999px"
-  sm: "1.5rem"
-  media-lg: "2rem"
-  media-xl: "3rem"
+  none: "0"
+  dot: "9999px (status dot only)"
 spacing:
-  gap-md: "3rem"
-  gap-lg: "6rem"
-  section-y: "8rem"
-  section-y-lg: "12rem"
-components:
-  button-primary:
-    backgroundColor: "{colors.light-ink-forest}"
-    textColor: "{colors.light-bg-cream}"
-    rounded: "{rounded.pill}"
-    padding: "20px 40px"
-  button-primary-hover:
-    backgroundColor: "{colors.light-ink-olive}"
-  tag-pill:
-    backgroundColor: "{colors.overlay-hairline}"
-    textColor: "{colors.dark-ink-mist}"
-    rounded: "{rounded.pill}"
-    padding: "4px 12px"
-  cta-arrow:
-    backgroundColor: "transparent"
-    rounded: "{rounded.pill}"
-    size: "48px"
+  gutter: "1.25rem mobile / 2.5rem desktop"
+  section-y: "7rem mobile / 10rem desktop"
+  grid: "12 columns"
 ---
 
 # Design System: Virgile Bigaré — Portfolio
 
 ## 1. Overview
 
-**Creative North Star: "The Director's Cut"**
+**Creative North Star: "The Living Blueprint"**
 
-Every section plays like a cinematic reveal: parallax hero layers, scroll-triggered titles that rise from below, project images that dolly slightly as you scroll past. The palette stays quiet — a single warm cream-and-forest daytime grade or a near-black nighttime grade — so that when Signal Amber shows up, it reads as intentional, not decorative. Serif italics carry the emotional beats (a name, a title, a CTA); everything functional (labels, nav, tags, dates) drops into tight uppercase tracked-out sans, the way a film's lower-third credits do.
+The site reads like a technical survey that is still running. A topographic map of the real relief of Liège (Copernicus DEM), rendered live in a hand-written WebGL2 shader, sits behind everything; the cursor acts as a scanner that lifts the terrain and lights nearby contours in the signal colour. Over it, a strict 12-column grid of hairline rules, monospace annotations (`[01]`, `fig. 04`, coordinates, local time) and one very large grotesk carry the content.
 
-This system explicitly rejects the **generic corporate/agency look**: no glassmorphism-as-default, no interchangeable SaaS card grids, nothing that could be mistaken for a template. Depth comes from motion and hairline borders, not decorative shadows or gradients scattered across the page.
+The "technical" feel comes from precision and instrumentation — readouts, registration marks, drawn rules, decoding text — not from effects layered on top. Inspiration was taken from studio sites such as goldfront.com (grid, scale contrast, mono annotations), but the system is built around its own idea: a survey map + a width-axis typeface.
 
-**Key Characteristics:**
-- One signal color, used sparingly, never as a fill
-- Serif italic for feeling, tracked-out uppercase sans for function
-- Flat by default; weight (shadow, blur) appears only under featured media
-- No cards as the default container — alternating cinematic rows instead, media always visible, never hidden behind a hover gate
-- Motion is choreographed, not incidental: staggered reveals, scroll-scrubbed parallax, hover states that always *do* something
-- Headlines reveal through a masked slide-up (whole word/line, not individual letters) — clean and proven, not a novelty
+**Key characteristics**
+- One live WebGL background for the whole page; everything else is flat.
+- Archivo's width axis (`wdth` 62→125) is the signature motion: type *expands* into place and *condenses* as it leaves.
+- Monospace annotations do the labelling; the grotesk does the shouting. Nothing in between.
+- Hairline rules draw themselves in (`scaleX 0→1`) — structure appears before content.
+- Square corners everywhere. The only round thing is the status dot.
+- One signal colour (cobalt), used for state: active nav index, hover sweeps, the cursor scan, the scroll progress line, live dots.
 
-## 2. Colors
+## 2. Colours
 
-Two full grades, not a single palette with a dark-mode patch: a warm daytime grade and a near-monochrome nighttime grade, both governed by the same roles (bg / text / accent / border).
+Two grades driven by the same roles (`--bg-*`, `--text-*`, `--accent-primary`, `--border-subtle`) in `app/assets/css/main.css`; the theme class on `<html>` switches them, the shader re-reads them on change.
 
-### Primary
-- **Signal Amber** (`#DDA15E` light-mode accent / `#ffffff` dark-mode accent): the one color allowed to call attention to itself — hover glows, the underline-gradient stop, the odd highlighted dot. In dark mode the "signal" role shifts to pure white against near-black, keeping the same rarity-equals-meaning logic.
-- **Signal Amber Deep** (`#BC6C25`): the pressed/secondary state of the accent — used where amber needs a hover-darker sibling (e.g. the underline gradient's second stop).
+- **Paper / Night** (`#ecebe6` / `#0c0d0f`): page background — the shader paints it.
+- **Ink** (`#111110` / `#e9e9e4`) and **Ink 2 / Muted**: text hierarchy. Muted is tuned to ≥ 4.4:1 on the background.
+- **Signal Cobalt** (`#2a44f0` / `#7088ff`): the only accent. ≥ 5.5:1 against the background in both grades.
+- **Hairline** (16% / 14% ink): rules, frames, tag borders.
 
-### Neutral
-- **Cream** (`#FEFAE0`) / **Cream Deep** (`#f0ebd1`) / **Cream Tertiary** (`#e6e2c3`): light-mode background, background-secondary, and card/tertiary surface, in ascending warmth-and-depth order.
-- **Forest Ink** (`#283618`): light-mode primary text — deep, warm near-black, not pure black.
-- **Olive Ink** (`#606c37`): light-mode secondary text — the muted-but-legible voice (subtitles, secondary headings).
-- **Void** (`#0a0a0a`) / **Void Deep** (`#09090b`) / **Void Tertiary** (`#18181b`): dark-mode background stack, essentially true black with a whisper of zinc.
-- **Paper Ink** (`#f4f4f5`) / **Mist Ink** (`#a1a1aa`): dark-mode primary/secondary text.
-- **Hairline Overlay** (`rgba(255,255,255,0.05)`): the glass-badge and tag background, applied directly on media regardless of active theme — it sits on the photo, not the page.
-
-### Named Rules
-**The Signal Amber Rule.** The accent color fills no more than a sliver of any screen — a glow, a gradient stop, a single dot. The moment it becomes a background or a large fill, it stops signaling and starts decorating.
+**The Signal Rule.** Cobalt marks *state or interaction* — never a large fill at rest. Hover sweeps may fill a button briefly; nothing sits filled in cobalt by default.
 
 ## 3. Typography
 
-**Display Font:** `ui-serif` stack (Georgia, Cambria, Times New Roman) — Tailwind's default serif, used at bold weight.
-**Body/Label Font:** `ui-sans-serif` / system-ui stack — Tailwind's default sans.
-**HUD Label Font:** Lato (loaded via Google Fonts, exposed as the `--font-lato` token) — reserved for the Game of Life panel's generation counter and reset button, the one place the interface reads as an instrument readout rather than editorial copy.
+- **Archivo** (variable: `wdth` 62–125, `wght` 300–900), loaded from Google Fonts in `nuxt.config.ts`, exposed as `--font-sans`.
+- **JetBrains Mono** (400/500), exposed as `--font-mono`.
 
-**Character:** A magazine-editorial pairing: heavy tracked-tight serif for anything that should feel like a headline or a name, thin tracked-out uppercase sans for anything that should feel like a caption or a system label.
+Hierarchy
+- **Display** (hero name, footer statement, error code): 800, uppercase, `wdth 125`, sized to fill the content width (`font-size` computed from the measured em-width of the longest line), capped by viewport height.
+- **Section title**: 800, uppercase, `clamp(3rem, 10vw, 9rem)`.
+- **Title** (projects, ledger rows): 800, uppercase, `clamp(2rem, 5vw, 5rem)`.
+- **Statement** (About paragraph): 400, sentence case, large.
+- **Body**: 400, sentence case, `text-text-secondary`.
+- **Annotation**: mono, 11px, uppercase, `0.14em` tracking — every label, index, date, tag, caption and readout.
 
-### Hierarchy
-- **Display** (700, `clamp(7rem, 12vw, 17rem)`, line-height 0.9, tracking `-0.05em`): hero name, footer statement, and the 404 page's oversized numerals — the biggest gesture on the page, often paired with an italic second line.
-- **Headline** (700, `clamp(2.25rem, 6vw, 4.5rem)`, line-height 1, tracking `-0.05em`): section titles (Selected Works, Experience, Education).
-- **Title** (400–700, `1.5rem–2.5rem`, tight tracking): project titles and role titles within a section.
-- **Body** (300, `1rem–1.25rem`, line-height 1.625): descriptions and subtitles; kept light-weight so it recedes behind the display type.
-- **Label** (700, `clamp(9px, 1vw, 14px)`, tracking `0.3em`, uppercase): nav items, tags, project numbers, section eyebrows ("03 // Portfolio"); runs as small as 9px on the tightest badges (project tags, the Game of Life generation counter).
+**The Two-Voice Rule.** Mono = metadata, grotesk = content. Don't set labels in the grotesk or headlines in mono.
 
-### Named Rules
-**The Serif Reveal Rule.** Serif — and especially serif italic — is reserved for the emotional beat: a person's name, a section title, "Let's build / something great". It never appears in body copy, labels, or anything functional.
+## 4. Elevation & surfaces
 
-## 4. Elevation
+Flat. No shadows except the 12px glow on the project scan line. Separation is by hairline rules and 1px frames. The navbar gains an 80% background + blur once scrolled.
 
-Flat by default. The page itself carries no ambient shadow anywhere; separation between regions comes from a 1px `border-border-subtle` hairline, not elevation. Shadow exists in exactly one place: `shadow-2xl` under featured project media, lifting the actual work off the page. Meta chrome laid over that media (project number, tags) uses a glass treatment (`backdrop-blur` + 5% white fill + hairline border) instead of a shadow, since it's floating on top of an image rather than the flat page background.
+## 5. Components & patterns
 
-### Shadow Vocabulary
-- **Featured-media** (`box-shadow: shadow-2xl` / Tailwind's largest preset): applied only to project images and the empty-state placeholder block — never to buttons, nav, or text containers.
+- **Navbar** (`layout/Navbar.vue`): fixed 12-col bar — `VB` mark, `[0x]` indexed links with a cobalt underline on the active section, Belgian local time + live dot (xl+), theme toggle, `Menu` on < lg. A 1px cobalt line on its bottom rule tracks page scroll progress. Mobile menu wipes down (`clip-path`) with large grotesk links.
+- **Theme toggle** (`ui/ThemeToggle.vue`): inline mono control with a half-filled glyph; View Transitions circular wipe from the click point.
+- **Background** (`layout/Background.vue` + `shaders/index.ts` + `composables/useShaderCanvas.ts` + `utils/terrain.ts`): contours of the real relief of Liège — 16 × 16 km heightmap from Copernicus DEM GLO-30 (`public/terrain/liege.png`, 12-bit height in R·256+G), 10 m interval, index contour every 50 m, sub-texel drift, 32px dot grid, cursor scanner, survey-wave intro. The hero readout shows the real lat/lon/elevation under the cursor (`geoAt()` mirrors the shader's mapping). Attribution in the footer is required by the data licence. Pauses off-screen / hidden tab, caps pixel count, static frame under reduced motion, CSS dot-grid fallback without WebGL2.
+- **Hero** (`ui/HeroSection.vue`): registration marks on the frame corners, decoding role lines, live cursor X/Y readout, name expands `wdth 62→125` on load and condenses on scroll, bottom bar with CTA + scroll ruler.
+- **Section header** (`ui/SectionHeader.vue`): `[index] label` + meta, drawn rule, masked title that expands from `wdth 62`.
+- **Ledger rows** (Education, Experience; `.ledger-row` in `main.css`): index + date / title / detail on the 12-col grid; hover sweeps a cobalt line across the row's top rule and tints the title.
+- **Project plates** (`ui/ProjectsSection.vue`): meta column (sticky on desktop) + framed media with crop marks and a `fig.` caption; layout alternates sides. Reveal = a cobalt scan line sweeping down while `clip-path` uncovers the frame; images dolly slightly on scroll. Portrait video keeps `9/16`. Unlinked projects show "Not public yet", never a fake CTA.
+- **Buttons / CTAs**: square, 1px ink border (or bare), cobalt fill sweeps in from the left on hover/focus, arrow nudges.
+- **Footer**: fit-to-width "LET'S BUILD / SOMETHING", large email link, `Elsewhere` list with mono codes and ↗ arrows.
+- **Error page** (`error.vue`): giant code, mono message, Game of Life restyled as an instrument panel (square frame, mono readouts).
 
-### Named Rules
-**The Flat Stage Rule.** The page is the stage, flat and quiet; shadow is reserved for the work itself. If a shadow shows up anywhere that isn't project media, it's a design regression, not a variant.
+Shared primitives in `main.css`: `.bp-rule`, `.bp-link`, `.ledger-row`, `.live-dot`, focus outline. Decoding text: `utils/scramble.ts`.
 
-## 5. Components
+## 6. Motion
 
-Overall feel: **confident and tactile** — every interactive element answers immediately and visibly to hover or tap; nothing fades passively.
+- Ease vocabulary: `expo.out` for arrivals, `expo.inOut` for rules and width changes, `cubic-bezier(0.7, 0, 0.2, 1)` for CSS hovers.
+- Order of appearance: structure (rules, marks) → labels (decode) → content (masked slide + width expansion).
+- Scroll-linked effects are `scrub`bed and subtle: name condenses, About words light up, images dolly, progress line fills.
+- Headlines move as whole lines inside a mask. **Never animate individual letters with transforms** (they clip on mobile); the decode effect only swaps characters.
+- `prefers-reduced-motion`: GSAP timelines jump to their end state, the shader renders one static frame, CSS animations collapse.
 
-### Buttons
-- **Shape:** full pill (`rounded-full`).
-- **Primary:** inverse fill — background is the theme's primary text color, text is the theme's primary background color (`px-10 py-5`, ~20px/40px padding).
-- **Hover / Focus:** a solid color panel sweeps up from below (`translate-y-full → translate-y-0`) to the secondary text color, plus a `scale-105` lift on the whole button — a physical, not just tonal, response.
+## 7. Do / Don't
 
-### Chips / Tags
-- **Style:** pill shape, 5%-white fill, hairline white border, tracked-out uppercase label type at 9–10px. Rendered directly over media, theme-independent (see Hairline Overlay).
+**Do**
+- Fit display type to the container width instead of guessing a `vw` size.
+- Put every label, date and tag in mono annotation style.
+- Draw structure (rules) before revealing content.
+- Keep media visible by default; decoration never hides content.
 
-### Cards / Containers
-- **Corner Style:** large radii only on featured media — `1.5rem` on mobile-scale preview panels (e.g. the Game of Life canvas), stepping up to `2rem` on standard project images and `3rem` on the empty-state / placeholder block at desktop widths.
-- **Default container is not a card.** Project entries are alternating text+media rows, not boxed cards; a bordered/rounded container is reserved for empty or placeholder states only.
-- **Border:** `border-border-subtle` hairline where separation is needed (footer top border, empty-state placeholder).
-
-### Navigation
-- Uppercase, tracked-out label type; the wordmark is the one serif-italic exception in the nav.
-- Active/hover state is a moving 1px underline that animates its position and width to track the active section (GSAP-driven), not a static per-link underline.
-- Mobile menu is a full-screen overlay with large serif links, each getting its own underline on active/hover.
-
-### Signature Component: The Explore-Project CTA
-A circular arrow button (hairline border at rest, fills solid with inverted arrow color on hover, arrow nudges right) paired with a two-line text crossfade (default label slides up and out as a duplicate, accent-colored label slides in from below). This is the template for "quiet until touched, then unmistakably alive" — apply the same logic to any new primary in-content CTA.
-
-### Signature Component: Project Row Ghost Index
-Each Selected Works entry keeps its original alternating text+media layout (image/video always visible, correctly aspect-ratio'd — portrait media stays `aspect-[9/16]` and is never cropped to landscape) and gains one addition: a huge, near-invisible serif numeral (`opacity: 0.04`, `clamp(6rem, 12vw, 14rem)`) bleeding off the row's outer edge, purely as background typography (`z-0`, `pointer-events: none`) — it never sits over or competes with the image/text content (both at `z-10`). Projects without a live link (`link: '#'`) show no CTA and no cursor affordance at all — no fake promise of somewhere to click.
-
-**The Ghost Rule.** Decoration never costs content. If a numeral, watermark, or background flourish would require hiding the real image, description, or CTA to make room, it's the wrong flourish.
-
-### Signature Component: Masked Headline Reveal
-Section headlines (hero name, "Hello, I'm Virgile.", "Education", "Experience") reveal via an `overflow-hidden` wrapper around a `translate-y-full → 0` inner span — the whole word/line slides up from behind its own mask as one block, never split into individually-animated letters. Per-letter GSAP transforms (even 2D-only, even opacity-only) turned out to visibly clip mid-reveal on real mobile devices — the masked whole-line slide is the proven-safe technique and stays that way deliberately.
-
-### Signature Component: Cinematic Theme Wipe
-The theme toggle uses the View Transitions API to expand a circle from the button's own position, wiping the whole viewport from one grade to the other in ~500ms. Falls back to an instant swap where View Transitions aren't supported.
-
-## 6. Do's and Don'ts
-
-### Do:
-- **Do** keep the accent (Signal Amber / white-in-dark) to accents only: glows, gradient stops, single highlighted elements.
-- **Do** reserve serif italic for emotional/heading moments; keep labels, nav, and tags in tracked-out uppercase sans.
-- **Do** default new sections to the alternating text+media row pattern before reaching for a card grid.
-- **Do** give every interactive element a hover state that moves, fills, or slides — never a same-position opacity fade alone.
-- **Do** keep shadows exclusive to featured media; use borders and blur for everything else.
-
-### Don't:
-- **Don't** ship a "generic corporate/agency" look — no boxed SaaS card grids, no template-shaped hero-plus-three-feature-cards layout.
-- **Don't** add `box-shadow` to buttons, nav, or text containers; that weight belongs to project media only.
-- **Don't** introduce a second accent color alongside Signal Amber; the whole system depends on there being exactly one.
-- **Don't** declare a font, token, or utility class without a real caller — `Bagel Fat One`, the `Lostar` `@font-face`, and `.underline-gradient` were removed for exactly this drift; don't reintroduce assets the UI doesn't use.
-- **Don't** hardcode `font-family` inline instead of going through a token (`--font-lato`, etc.); it's how markup and the design system silently drift apart.
-- **Don't** hide a project's image, video, or description behind a hover gate to make room for a decorative flourish — media stays visible by default, always.
-- **Don't** give an unlinked project (`link: '#'`) a fake CTA; if there's nowhere to go, don't imply there is.
-- **Don't** animate individual letters of a headline via transform (translate/scale/rotate) — it visibly clips mid-reveal on real mobile devices. Animate the whole word/line as one masked block instead.
+**Don't**
+- Don't round corners, add shadows, gradients or blobs.
+- Don't add a second accent colour.
+- Don't introduce a font, token or class without a caller.
+- Don't give an unlinked project a CTA.
+- Don't run more than one WebGL context on a page.

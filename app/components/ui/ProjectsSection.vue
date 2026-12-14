@@ -1,195 +1,88 @@
 <template>
-  <section ref="sectionRef" id="projects" class="w-full min-h-app-screen bg-transparent py-32 relative overflow-hidden">
-    <div class="w-full max-w-7xl mx-auto px-6 md:px-16 flex flex-col relative z-10">
+  <section ref="sectionRef" class="relative w-full px-5 py-28 md:px-10 md:py-40">
+    <UiSectionHeader index="04" label="Selected work" title="Work" :meta="`(${pad(shipped.length)}) projects`" />
 
-      <!-- Title -->
-      <div class="mb-24 flex items-end justify-between border-b border-border-subtle pb-8">
-        <h2 ref="titleRef" class="text-5xl md:text-8xl font-serif font-bold text-text-primary tracking-tighter translate-y-full opacity-0">
-          Selected Works
-        </h2>
-        <span class="hidden md:block text-text-muted font-sans tracking-widest uppercase text-sm">
-          03 // Portfolio
-        </span>
+    <article
+      v-for="(project, i) in projects"
+      :key="project.title"
+      class="plate grid grid-cols-1 gap-8 py-12 md:grid-cols-12 md:gap-8 md:py-20"
+    >
+      <div class="plate-rule bp-rule col-span-full -mt-12 mb-4 md:-mt-20 md:mb-8" />
+
+      <!-- Meta -->
+      <div
+        class="plate-meta flex flex-col gap-6 self-start md:sticky md:top-28 md:col-span-4"
+        :class="i % 2 ? 'md:order-2 md:col-start-9' : 'md:col-start-1'"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+          <span class="text-accent-primary">[{{ pad(i + 1) }}]</span>&nbsp; fig. {{ pad(i + 2) }}
+        </p>
+        <h3 class="plate-title font-sans font-extrabold uppercase">{{ project.title }}</h3>
+        <p class="max-w-md text-base leading-relaxed text-text-secondary">{{ project.description }}</p>
+        <ul v-if="project.tags.length" class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]" aria-label="Technologies">
+          <li v-for="tag in project.tags" :key="tag" class="border border-border-subtle px-2 py-1 text-text-secondary">{{ tag }}</li>
+        </ul>
+        <a
+          v-if="hasLink(project)"
+          :href="project.link"
+          target="_blank"
+          rel="noopener"
+          class="plate-cta self-start font-mono text-[11px] uppercase tracking-[0.14em]"
+        >
+          <span class="relative z-10">{{ isGithub(project) ? 'Source' : 'Visit' }} — {{ host(project.link) }}</span>
+          <svg class="plate-cta-arrow relative z-10" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2 8 8 2M3 2h5v5" stroke="currentColor" stroke-width="1.25" />
+          </svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <p v-else-if="hasMedia(project)" class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">Not public yet</p>
       </div>
 
-      <!-- Cinematic Horizontal Layout -->
-      <div class="flex flex-col gap-32 md:gap-48">
-        <template v-if="projects.length > 0">
-          <div
-            v-for="(project, index) in projects"
-            :key="index"
-            class="project-card flex flex-col md:flex-row items-center gap-12 md:gap-24 relative"
-            :class="index % 2 === 1 ? 'md:flex-row-reverse' : ''"
-          >
-            <!-- Ghost index numeral: pure background typography, never covers content -->
-            <span
-              class="project-ghost-index hidden lg:block"
-              :class="index % 2 === 1 ? 'lg:right-auto lg:left-0' : 'lg:right-0'"
-              aria-hidden="true"
-            >{{ pad(index + 1) }}</span>
-
-            <!-- Image Section (Landscape optimized, portrait media never cropped) -->
-            <div class="w-full md:w-[60%] group relative z-10">
-              <a
-                v-if="project.link && project.link !== '#'"
-                :href="project.link"
-                target="_blank"
-                rel="noopener"
-                class="block"
-              >
-                <div
-                  class="relative block w-full rounded-[2rem] lg:rounded-[3rem] overflow-hidden bg-bg-tertiary shadow-2xl transition-all duration-700"
-                  :class="isVideo(project.images && project.images[0]) ? 'aspect-[9/16] max-w-[280px] sm:max-w-xs md:max-w-sm mx-auto' : 'aspect-video'"
-                >
-                  <video
-                    v-if="isVideo(project.images[0])"
-                    :src="project.images[0]"
-                    autoplay
-                    loop
-                    muted
-                    playsinline
-                    class="project-parallax-img w-full h-full object-cover transform transition-transform duration-1000 ease-out"
-                  />
-                  <img
-                    v-else
-                    :src="project.images[0]"
-                    :alt="project.title"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                    width="800"
-                    height="450"
-                    class="project-parallax-img w-full h-full object-cover transform transition-transform duration-1000 ease-out"
-                  />
-                  <div class="absolute top-6 left-6 md:top-10 md:left-10">
-                    <span class="text-[10px] md:text-xs font-sans tracking-[0.3em] uppercase text-text-primary/60 backdrop-blur-md bg-bg-primary/20 px-4 py-2 rounded-full border border-white/5">
-                      0{{ index + 1 }}
-                    </span>
-                  </div>
-                </div>
-              </a>
-
-              <div
-                v-else
-                class="relative block w-full rounded-[2rem] lg:rounded-[3rem] overflow-hidden bg-bg-tertiary shadow-2xl transition-all duration-700"
-                :class="hasImage(project) && isVideo(project.images[0]) ? 'aspect-[9/16] max-w-[280px] sm:max-w-xs md:max-w-sm mx-auto' : 'aspect-video'"
-              >
-                <template v-if="hasImage(project)">
-                  <video
-                    v-if="isVideo(project.images[0])"
-                    :src="project.images[0]"
-                    autoplay
-                    loop
-                    muted
-                    playsinline
-                    class="project-parallax-img w-full h-full object-cover transform transition-transform duration-1000 ease-out"
-                  />
-                  <img
-                    v-else
-                    :src="project.images[0]"
-                    :alt="project.title"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                    width="800"
-                    height="450"
-                    class="project-parallax-img w-full h-full object-cover transform transition-transform duration-1000 ease-out"
-                  />
-                </template>
-                <div v-else class="w-full h-full bg-bg-tertiary/40 backdrop-blur-xl flex flex-col items-center justify-center gap-8 relative overflow-hidden group-hover:bg-bg-tertiary/60 transition-all duration-700 border border-white/5">
-                  <!-- Decorative Background Glow -->
-                  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
-
-                  <!-- Large Spinner -->
-                  <div class="relative w-24 h-24 md:w-32 md:h-32 flex items-center justify-center">
-                    <svg class="w-full h-full animate-spin-slow" viewBox="0 0 100 100">
-                      <circle class="text-white/5" stroke-width="3" stroke="currentColor" fill="transparent" r="44" cx="50" cy="50" />
-                      <circle class="text-primary" stroke-width="3" stroke-dasharray="120 160" stroke-linecap="round" stroke="currentColor" fill="transparent" r="44" cx="50" cy="50" />
-                    </svg>
-                    <div class="absolute inset-0 flex items-center justify-center">
-                      <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-                    </div>
-                  </div>
-
-                  <!-- Title -->
-                  <div class="flex flex-col items-center gap-2">
-                    <h4 class="font-serif text-4xl md:text-6xl text-text-primary italic tracking-tighter opacity-90">MORE SOON...</h4>
-                    <span class="text-[9px] md:text-[10px] uppercase tracking-[0.6em] text-text-muted font-bold">More projects coming soon</span>
-                  </div>
-                </div>
-
-                <!-- Project Number -->
-                <div v-if="hasImage(project)" class="absolute top-6 left-6 md:top-10 md:left-10">
-                  <span class="text-[10px] md:text-xs font-sans tracking-[0.3em] uppercase text-text-primary/60 backdrop-blur-md bg-bg-primary/20 px-4 py-2 rounded-full border border-white/5">
-                    0{{ index + 1 }}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Info Section -->
-            <div class="w-full md:w-[40%] flex flex-col px-4 md:px-0 relative z-10" :class="index % 2 === 1 ? 'md:items-end md:text-right' : ''">
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-2 mb-8" :class="index % 2 === 1 ? 'md:justify-end' : ''">
-                <span v-for="tag in project.tags" :key="tag"
-                      class="text-[9px] md:text-[10px] uppercase tracking-[0.3em] font-sans font-bold text-text-muted bg-white/5 px-3 py-1 rounded-full border border-white/5">
-                  {{ tag }}
-                </span>
-              </div>
-
-              <!-- Title & Description -->
-              <div class="flex flex-col gap-6">
-                <h3 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary tracking-tighter leading-[0.9]">
-                  {{ project.title }}
-                </h3>
-                <p class="font-sans text-sm md:text-lg lg:text-xl text-text-secondary leading-relaxed max-w-md opacity-80" :class="index % 2 === 1 ? 'md:ml-auto' : ''">
-                  {{ project.description }}
-                </p>
-              </div>
-
-              <!-- CTA -->
-              <div v-if="project.link && project.link !== '#'" class="mt-12 overflow-hidden">
-                <NuxtLink
-                  :to="project.link"
-                  target="_blank"
-                  class="inline-flex items-center gap-4 text-[10px] md:text-xs uppercase tracking-[0.4em] font-bold text-text-primary group/cta"
-                >
-                  <span class="relative overflow-hidden">
-                    <span class="inline-block transition-transform duration-500 group-hover/cta:-translate-y-full">Explore Project</span>
-                    <span class="absolute top-0 left-0 inline-block translate-y-full transition-transform duration-500 group-hover/cta:translate-y-0 text-primary">Explore Project</span>
-                  </span>
-                  <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-border-subtle flex items-center justify-center group-hover/cta:bg-text-primary group-hover/cta:text-bg-primary transition-all duration-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover/cta:translate-x-1 transition-transform">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </div>
-                </NuxtLink>
-              </div>
-            </div>
+      <!-- Media plate -->
+      <figure class="md:col-span-8" :class="i % 2 ? 'md:order-1 md:col-start-1' : 'md:col-start-5'">
+        <div
+          class="plate-frame relative overflow-hidden border border-border-subtle bg-bg-secondary"
+          :class="frameClass(project)"
+        >
+          <span v-for="c in corners" :key="c" class="plate-crop" :class="`plate-crop--${c}`" aria-hidden="true" />
+          <template v-if="hasMedia(project)">
+            <video
+              v-if="isVideo(project.images[0])"
+              :src="project.images[0]"
+              autoplay
+              loop
+              muted
+              playsinline
+              class="plate-media h-full w-full object-cover"
+            />
+            <img
+              v-else
+              :src="project.images[0]"
+              :alt="`${project.title} — interface mockup`"
+              loading="lazy"
+              decoding="async"
+              width="1600"
+              height="900"
+              class="plate-media h-full w-full object-cover"
+            />
+          </template>
+          <div v-else class="plate-hatch flex h-full w-full items-center justify-center font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+            <span>In progress<span class="plate-caret" aria-hidden="true">_</span></span>
           </div>
-        </template>
-
-        <!-- Empty State Placeholder -->
-        <div v-else class="project-card w-full h-[40vh] md:h-[60vh] rounded-[2rem] border border-border-subtle flex items-center justify-center bg-bg-secondary/30 backdrop-blur-sm shadow-2xl">
-          <p class="font-sans text-xl md:text-2xl text-text-muted tracking-widest uppercase flex flex-col items-center gap-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-50">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>Projects coming soon</span>
-          </p>
+          <span class="plate-scan" aria-hidden="true" />
         </div>
-      </div>
-    </div>
+        <figcaption class="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+          <span>fig. {{ pad(i + 2) }} — {{ project.title }}</span>
+          <span>{{ mediaLabel(project) }}</span>
+        </figcaption>
+      </figure>
+    </article>
   </section>
 </template>
 
-<script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import mockupvidiledger from '../../assets/images/vidiledger/mockup-vidiledger.webp'
 import mockupqairnmobile from '../../assets/images/qairn mobile/mockup.webp'
 import PIkemon from '../../assets/images/PIkemon/mockup PIkemon mac+iphone.webp'
@@ -198,165 +91,199 @@ import toomanycookies from '../../assets/images/toomanycookies/mockup too many c
 import tvtime from '../../assets/images/tv-time/mockup.mp4'
 import melos from '../../assets/images/melos/mockup-melos.webp'
 
-const isVideo = (src) => {
-  if (typeof src !== 'string') return false
-  const cleanSrc = src.split('?')[0].split('#')[0]
-  return cleanSrc.endsWith('.mp4') || cleanSrc.endsWith('.webm') || cleanSrc.endsWith('.ogg')
+interface Project {
+  title: string
+  description: string
+  images: string[]
+  tags: string[]
+  link: string
 }
 
-const hasImage = (project) => !!(project.images && project.images.length > 0)
-const pad = (n) => String(n).padStart(2, '0')
-
-const projects = ref([
+const projects: Project[] = [
   {
     title: 'Melos',
     description: 'Melos is a living-room blind test built on your own Spotify music. A computer plays the tracks through the Spotify Web Playback SDK while players join by scanning a QR code and use their phones as buzzers over the local Wi-Fi, with real-time scoring and forgiving answer matching.',
     images: [melos],
     tags: ['Nuxt 4', 'Spotify API', 'WebSocket'],
-    link: 'https://github.com/virgill-e/melos'
+    link: 'https://github.com/virgill-e/melos',
   },
   {
     title: 'TV-time',
     description: 'TV-time is a web application for tracking and managing your favorite TV shows. It allows users to keep track of the shows they are watching, the episodes they have seen, and the shows they want to watch in the future.',
     images: [tvtime],
     tags: ['Nuxt 4', 'Tailwind', 'Drizzle ORM'],
-    link: 'https://tv.virgill-e.com/'
+    link: 'https://tv.virgill-e.com/',
   },
   {
     title: 'Vidi Ledger',
     description: 'Vidi Ledger is a full-stack web application for personal financial management, allowing users to track their expenses, and investments through a web interface.',
     images: [mockupvidiledger],
     tags: ['Nuxt 4', 'Tailwind', 'Drizzle ORM'],
-    link: 'https://vidi-ledger.virgill-e.com/'
+    link: 'https://vidi-ledger.virgill-e.com/',
   },
-    {
+  {
     title: 'Clove',
-    description: "Clove is an intuitive culinary organizer and meal-planning web application. It empowers users to seamlessly archive their favorite recipes, structure weekly menus, and automatically generate smart, consolidated grocery lists. Cook & Love.",
+    description: 'Clove is an intuitive culinary organizer and meal-planning web application. It empowers users to seamlessly archive their favorite recipes, structure weekly menus, and automatically generate smart, consolidated grocery lists. Cook & Love.',
     images: [clove],
     tags: ['Nuxt 4', 'Tailwind', 'Drizzle ORM'],
-    link: 'https://github.com/virgill-e/Clove'
+    link: 'https://github.com/virgill-e/Clove',
   },
   {
     title: 'Qairn',
     description: 'Qairn is a modern Flutter-based mobile application designed to create, manage, and share digital business cards through QR codes in VCF (vCard) format. With an intuitive interface and powerful customization options, Qairn streamlines professional networking in the digital age.',
     images: [mockupqairnmobile],
     tags: ['Flutter', 'Swift', 'Kotlin'],
-    link: 'https://qairn.app/'
+    link: 'https://qairn.app/',
   },
   {
     title: 'Too many cookies 🍪',
     description: 'Too Many Cookies is a lightweight Chrome browser extension designed to help users quickly clean up cookies and cache for the currently active website.',
     images: [toomanycookies],
-    tags: ['html','css','javascript'],
-    link: 'https://github.com/virgill-e/too_many_cookies'
+    tags: ['html', 'css', 'javascript'],
+    link: 'https://github.com/virgill-e/too_many_cookies',
   },
   {
     title: 'PIkémon',
     description: 'Pokémon Red on a Game Boy emulator (serverboy) using the decimal digits of π as a deterministic input stream.',
     images: [PIkemon],
-    tags: ['tailwind','Serverboy','ROM'],
-    link: '#'
+    tags: ['tailwind', 'Serverboy', 'ROM'],
+    link: '#',
   },
   {
-    title: 'MORE SOON',
+    title: 'More soon',
     description: "I'm currently working on new projects. More projects are coming very soon.",
     images: [],
     tags: [],
-    link: '#'
-  }
-])
+    link: '#',
+  },
+]
 
-gsap.registerPlugin(ScrollTrigger)
+const corners = ['tl', 'tr', 'bl', 'br']
+const pad = (n: number) => String(n).padStart(2, '0')
+const isVideo = (src?: string) => !!src && /\.(mp4|webm|ogg)$/i.test(src.split(/[?#]/)[0] ?? '')
+const hasMedia = (p: Project) => p.images.length > 0
+const hasLink = (p: Project) => !!p.link && p.link !== '#'
+const host = (url: string) => new URL(url).host.replace(/^www\./, '')
+const isGithub = (p: Project) => host(p.link) === 'github.com'
+const shipped = projects.filter(hasMedia)
+const frameClass = (p: Project) =>
+  hasMedia(p) && isVideo(p.images[0]) ? 'mx-auto aspect-[9/16] max-w-[300px] md:max-w-[360px]' : 'aspect-video'
+const mediaLabel = (p: Project) => {
+  if (!hasMedia(p)) return 'Pending'
+  return isVideo(p.images[0]) ? 'MP4 · loop' : 'Still'
+}
 
-const sectionRef = ref(null)
-const titleRef = ref(null)
-
-let ctx;
+const sectionRef = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | undefined
 
 onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   ctx = gsap.context(() => {
-    // Title Animation
-    gsap.to(titleRef.value, {
-      scrollTrigger: {
-        trigger: sectionRef.value,
-        start: 'top 70%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 0,
-      opacity: 1,
-      duration: 1,
-      ease: 'power4.out'
-    })
+    gsap.utils.toArray<HTMLElement>('.plate').forEach((plate) => {
+      const frame = plate.querySelector<HTMLElement>('.plate-frame')!
+      const scan = plate.querySelector<HTMLElement>('.plate-scan')!
+      const media = plate.querySelector<HTMLElement>('.plate-media')
 
-    // Cards Animation
-    const cards = gsap.utils.toArray('.project-card')
-    cards.forEach((card, i) => {
-      // Reveal Animation
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 90%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 60,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        delay: i % 2 * 0.2 // Stagger delay between columns
-      })
+      // Scan reveal: the frame is uncovered top→bottom behind an accent scan line.
+      const tl = gsap.timeline({ scrollTrigger: { trigger: plate, start: 'top 75%', once: true } })
+      tl.from(plate.querySelector('.plate-rule'), { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0)
+        .from(plate.querySelector('.plate-meta')!.children, { y: 24, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 0.2)
+        .fromTo(frame, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut' }, 0.25)
+        .fromTo(scan, { top: '0%', opacity: 1 }, { top: '100%', duration: 1.3, ease: 'power3.inOut' }, 0.25)
+        .to(scan, { opacity: 0, duration: 0.3 }, 1.5)
 
-      // Parallax Image Effect (skip videos to avoid revealing container edges)
-      const img = card.querySelector('img.project-parallax-img')
-      if (img) {
-        gsap.to(img, {
-          y: '10%',
+      // Slow dolly inside the frame (images only: a moving video would expose the frame edge).
+      if (media && media.tagName === 'IMG') {
+        gsap.fromTo(media, { scale: 1.12, yPercent: -4 }, {
+          yPercent: 4,
           ease: 'none',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
+          scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
         })
       }
     })
-
-  }, sectionRef.value)
+  }, sectionRef.value!)
 })
 
-onUnmounted(() => {
-  ctx && ctx.revert()
-})
+onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <style scoped>
-.animate-spin-slow {
-  animation: spin 3s linear infinite;
+.plate-title {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.project-parallax-img {
-  will-change: transform;
-}
-
-/* Pure background typography — sits behind the image/text columns (z-0),
-   never overlaps or hides content (those columns are z-10). */
-.project-ghost-index {
+.plate-crop {
   position: absolute;
-  top: 50%;
-  right: 0;
-  translate: 0 -50%;
-  z-index: 0;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  font-weight: 700;
-  font-size: clamp(6rem, 12vw, 14rem);
-  line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.04;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-text-primary);
   pointer-events: none;
+}
+.plate-crop--tl { top: 8px; left: 8px; border-top: 1px solid; border-left: 1px solid; }
+.plate-crop--tr { top: 8px; right: 8px; border-top: 1px solid; border-right: 1px solid; }
+.plate-crop--bl { bottom: 8px; left: 8px; border-bottom: 1px solid; border-left: 1px solid; }
+.plate-crop--br { bottom: 8px; right: 8px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.plate-scan {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 1px;
+  background: var(--color-accent-primary);
+  box-shadow: 0 0 12px var(--color-accent-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.plate-hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--color-border-subtle) 0 1px, transparent 1px 10px);
+}
+.plate-caret {
+  animation: plate-blink 1s steps(1) infinite;
+}
+@keyframes plate-blink {
+  50% { opacity: 0; }
+}
+
+.plate-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-text-primary);
+  overflow: hidden;
+  transition: color 0.4s cubic-bezier(0.7, 0, 0.2, 1), border-color 0.4s ease;
+}
+.plate-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.plate-cta:hover,
+.plate-cta:focus-visible {
+  color: var(--color-bg-primary);
+  border-color: var(--color-accent-primary);
+}
+.plate-cta:hover::before,
+.plate-cta:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.plate-cta-arrow {
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.plate-cta:hover .plate-cta-arrow {
+  transform: translate(2px, -2px);
 }
 </style>

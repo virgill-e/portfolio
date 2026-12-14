@@ -1,83 +1,87 @@
 <template>
-  <div class="page-404 bg-bg-primary text-text-primary min-h-app-screen relative selection:bg-text-primary selection:text-bg-primary overflow-x-hidden font-sans transition-colors duration-300">
+  <div class="relative min-h-app-screen overflow-x-hidden bg-bg-primary font-sans text-text-primary selection:bg-accent-primary selection:text-bg-primary">
+    <LayoutBackground />
 
-    <!-- Grain/Noise Overlay -->
-    <div class="pointer-events-none fixed inset-0 z-50 opacity-[0.03] mix-blend-difference" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+    <div class="relative z-10 flex min-h-app-screen flex-col px-5 md:px-10">
+      <header class="grid grid-cols-12 items-center gap-4 pb-4 pt-5 font-mono text-[11px] uppercase tracking-[0.14em] md:pt-7">
+        <a href="/" class="col-span-6 flex items-baseline gap-3 md:col-span-3" @click.prevent="handleGoHome">
+          <span class="font-sans text-lg font-extrabold normal-case tracking-[-0.04em]">VB</span>
+          <span class="text-text-muted">Portfolio ©26</span>
+        </a>
+        <p class="col-span-6 hidden text-text-muted md:block">[ERR] {{ code }} — {{ code === 404 ? 'Page not found' : 'Something broke' }}</p>
+        <div class="col-span-6 flex justify-end md:col-span-3"><UiThemeToggle /></div>
+      </header>
+      <div class="bp-rule" />
 
-    <!-- Animated Aurora/Gradient Blobs -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-      <div class="absolute -top-[20%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-accent-primary/10 blur-[120px] animate-aurora-1 mix-blend-soft-light md:mix-blend-screen"></div>
-      <div class="absolute top-[20%] -right-[10%] w-[40vw] h-[40vw] rounded-full bg-accent-secondary/10 blur-[100px] animate-aurora-2 mix-blend-soft-light md:mix-blend-screen"></div>
-      <div class="absolute -bottom-[20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-text-secondary/5 blur-[150px] animate-aurora-3 mix-blend-soft-light md:mix-blend-screen"></div>
-    </div>
-
-    <!-- Main Content -->
-    <div class="relative z-10 flex flex-col min-h-app-screen">
-
-      <!-- Header -->
-      <header class="w-full max-w-7xl mx-auto px-6 md:px-16 pt-12 md:pt-20">
-        <div class="flex flex-col items-center text-center gap-6">
-
-          <!-- Elegant 404 Title -->
-          <div class="relative select-none">
-            <h1 class="text-[7rem] md:text-[13rem] lg:text-[17rem] font-serif font-bold leading-none tracking-tighter flex items-center justify-center">
-              <span class="text-text-primary">4</span>
-              <span class="italic text-text-secondary mx-[-0.03em] font-light">0</span>
-              <span class="text-transparent relative" style="-webkit-text-stroke: 2px var(--text-primary); opacity: 0.85;">4</span>
-            </h1>
-          </div>
-
-          <p class="text-lg md:text-2xl text-text-secondary font-sans font-light max-w-lg mx-auto leading-relaxed">
-            The page you're looking for has escaped.<br class="hidden md:block" />
-            <span class="text-text-muted italic">Catch it if you can!</span>
+      <div class="grid grid-cols-1 gap-8 pt-10 md:grid-cols-12 md:pt-16">
+        <div class="flex flex-col gap-6 font-mono text-[11px] uppercase leading-[1.7] tracking-[0.12em] md:col-span-4">
+          <p><span class="text-accent-primary">[E]</span>&nbsp; Signal lost</p>
+          <p class="max-w-xs normal-case tracking-normal text-text-secondary">
+            The page you're looking for has escaped. Catch it if you can — the cells below started as its number.
           </p>
-
-          <button
-            @click="handleGoHome"
-            class="group relative inline-flex items-center justify-center px-10 py-4 font-sans tracking-widest uppercase text-sm text-bg-primary bg-text-primary rounded-full overflow-hidden transition-transform hover:scale-105 duration-300 mt-2"
-          >
-            <span class="relative z-10 font-bold">Back Home</span>
-            <div class="absolute inset-0 bg-text-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+          <button type="button" class="err-cta self-start" @click="handleGoHome">
+            <span class="relative z-10">← Back home</span>
           </button>
         </div>
-      </header>
+        <h1 class="err-code font-sans font-extrabold md:col-span-8 md:text-right" :aria-label="`Error ${code}`">{{ code }}</h1>
+      </div>
 
-      <!-- Game Section -->
-      <section class="w-full max-w-6xl mx-auto px-4 md:px-16 mt-12 md:mt-16 mb-24 md:mb-32">
+      <section class="mb-16 mt-10 md:mb-24 md:mt-16" aria-label="Game of Life">
+        <p class="mb-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+          <span>fig. 404 — Conway's Game of Life</span>
+          <span class="hidden md:inline">Seed: "404"</span>
+        </p>
         <UiGameOfLife />
       </section>
     </div>
-
-    <!-- Theme Toggle -->
-    <UiThemeToggle />
   </div>
 </template>
 
 <script setup lang="ts">
+import type { NuxtError } from '#app'
+
+const props = defineProps<{ error?: NuxtError }>()
+const code = computed(() => props.error?.statusCode ?? 404)
+
 const handleGoHome = () => {
   clearError({ redirect: '/' })
 }
 </script>
 
-<style>
-/* ── Aurora Animations ──────────────── */
-@keyframes aurora-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(10%, 10%) scale(1.1); }
-  66% { transform: translate(-5%, 15%) scale(0.9); }
-}
-@keyframes aurora-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(-15%, -10%) scale(0.95); }
-  66% { transform: translate(10%, -15%) scale(1.05); }
-}
-@keyframes aurora-3 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(5%, -15%) scale(1.02); }
-  66% { transform: translate(-10%, 5%) scale(0.98); }
+<style scoped>
+.err-code {
+  font-size: clamp(7rem, 26vw, 24rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variation-settings: 'wdth' 125;
 }
 
-.animate-aurora-1 { animation: aurora-1 25s ease-in-out infinite; }
-.animate-aurora-2 { animation: aurora-2 30s ease-in-out infinite; }
-.animate-aurora-3 { animation: aurora-3 28s ease-in-out infinite; }
+.err-cta {
+  position: relative;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--color-text-primary);
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: color 0.4s cubic-bezier(0.7, 0, 0.2, 1), border-color 0.4s ease;
+}
+.err-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.err-cta:hover,
+.err-cta:focus-visible {
+  color: var(--color-bg-primary);
+  border-color: var(--color-accent-primary);
+}
+.err-cta:hover::before,
+.err-cta:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
 </style>

@@ -240,22 +240,33 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* Instrument panel: square frame, crop-mark corners, mono readouts. */
 .life-game-container {
   position: relative;
   width: 100%;
   height: 300px;
-  border-radius: 1.5rem;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
   user-select: none;
   -webkit-user-select: none;
 }
+.life-game-container::before,
+.life-game-container::after {
+  content: '';
+  position: absolute;
+  z-index: 10;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: var(--text-primary);
+}
+.life-game-container::before { bottom: 8px; left: 8px; border-bottom: 1px solid; border-left: 1px solid; }
+.life-game-container::after { bottom: 8px; right: 8px; border-bottom: 1px solid; border-right: 1px solid; }
 
 @media (min-width: 768px) {
   .life-game-container {
     height: 400px;
-    border-radius: 2rem;
   }
 }
 
@@ -267,62 +278,57 @@ onUnmounted(() => {
 
 .gen-overlay {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 10px;
   background: var(--bg-primary);
   border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  font-family: var(--font-lato);
+  font-family: var(--font-mono);
   pointer-events: none;
   z-index: 10;
 }
 
 .gen-label {
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .gen-value {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
 .reset-btn {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 12px;
+  left: 12px;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  border: none;
-  border-radius: 999px;
-  font-family: var(--font-lato);
+  padding: 7px 10px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   z-index: 10;
 }
 
-.reset-btn:hover {
-  transform: scale(1.05);
-}
-
-.reset-btn:active {
-  transform: scale(0.95);
+.reset-btn:hover,
+.reset-btn:focus-visible {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-primary);
 }
 </style>
