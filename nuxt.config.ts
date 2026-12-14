@@ -1,69 +1,113 @@
 import tailwindcss from "@tailwindcss/vite";
 import { ViteMinifyPlugin } from 'vite-plugin-minify';
 
+const SITE_URL = 'https://virgill-e.com'
+const SITE_TITLE = 'Virgile Bigaré — Full-Stack Developer in Belgium'
+const SITE_DESCRIPTION =
+  'Portfolio of Virgile Bigaré, full-stack developer in Belgium: web and mobile apps built with Nuxt, Vue and Flutter, crafted down to the interface and motion.'
+const OG_IMAGE_ALT = 'Virgile Bigaré, full-stack developer — contour map of Liège, Belgium'
+
 
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
 
-  // Pour une SPA statique
-  ssr: false,
+  // Server-rendered so crawlers and link previews (LinkedIn, X, Slack…) get the
+  // full page text in the HTML. Canvas, WebGL and GSAP code only runs in onMounted.
+  // The render is cached for 10 minutes (stale-while-revalidate); it stays a live
+  // render rather than a build-time prerender so server middleware (visit log)
+  // still runs on "/" and the Experience calendar's "today" stays current.
+  ssr: true,
+  routeRules: {
+    '/': { swr: 600 },
+  },
 
   // Renvoie un vrai 404 (au lieu du shell SPA en 200) pour les URLs qui ne correspondent à aucune page
   experimental: {
     early404: true,
   },
 
-  css: ['~/assets/css/main.css'],
+  // Self-hosted fonts (Fontsource): no render-blocking request to Google Fonts.
+  css: [
+    '@fontsource-variable/archivo/wdth.css',
+    '@fontsource/jetbrains-mono/latin-400.css',
+    '@fontsource/jetbrains-mono/latin-500.css',
+    '~/assets/css/main.css',
+  ],
 
   app: {
     head: {
-      title: 'Virgile Bigaré | Développeur Web Full-Stack',
+      title: SITE_TITLE,
       htmlAttrs: {
-        lang: 'fr'
+        lang: 'en'
       },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Portfolio de Virgile Bigaré, développeur web full-stack passionné par la création d\'applications web et mobiles. Découvrez mes projets et compétences.' },
+        { name: 'description', content: SITE_DESCRIPTION },
         { name: 'author', content: 'Virgile Bigaré' },
+        { name: 'theme-color', content: '#ecebe6', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0c0d0f', media: '(prefers-color-scheme: dark)' },
 
-        // Open Graph (pour le partage sur LinkedIn, Facebook, etc.)
+        // Open Graph (LinkedIn, Facebook, Slack…)
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'Virgile Bigaré | Développeur Web Full-Stack' },
-        { property: 'og:description', content: 'Portfolio de Virgile Bigaré, développeur web full-stack passionné par la création d\'applications web et mobiles.' },
-        { property: 'og:url', content: 'https://virgill-e.com/' },
-        { property: 'og:locale', content: 'fr_FR' },
-        { property: 'og:site_name', content: 'Virgile Bigaré - Portfolio' },
+        { property: 'og:title', content: SITE_TITLE },
+        { property: 'og:description', content: SITE_DESCRIPTION },
+        { property: 'og:url', content: `${SITE_URL}/` },
+        { property: 'og:locale', content: 'en_US' },
+        { property: 'og:site_name', content: 'Virgile Bigaré — Portfolio' },
+        { property: 'og:image', content: `${SITE_URL}/og-image.png` },
+        { property: 'og:image:type', content: 'image/png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: OG_IMAGE_ALT },
 
-        // Twitter Card
+        // Twitter / X card
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'Virgile Bigaré | Développeur Web Full-Stack' },
-        { name: 'twitter:description', content: 'Portfolio de Virgile Bigaré, développeur web full-stack passionné par la création d\'applications web et mobiles.' },
+        { name: 'twitter:site', content: '@virgill_e' },
+        { name: 'twitter:title', content: SITE_TITLE },
+        { name: 'twitter:description', content: SITE_DESCRIPTION },
+        { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
+        { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
       ],
       link: [
-        { rel: 'canonical', href: 'https://virgill-e.com/' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap' }
+        { rel: 'canonical', href: `${SITE_URL}/` },
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
       script: [
         {
           type: 'application/ld+json',
           innerHTML: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: 'Virgile Bigaré',
-            url: 'https://virgill-e.com',
-            jobTitle: 'Développeur Web Full-Stack',
-            sameAs: [
-              'https://github.com/virgill-e',
-              'https://www.linkedin.com/in/virgile-bigar%C3%A9',
-              'https://x.com/virgill_e',
-              'https://www.instagram.com/virgill_e'
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                '@id': `${SITE_URL}/#website`,
+                url: `${SITE_URL}/`,
+                name: 'Virgile Bigaré — Portfolio',
+                inLanguage: 'en',
+                publisher: { '@id': `${SITE_URL}/#person` },
+              },
+              {
+                '@type': 'Person',
+                '@id': `${SITE_URL}/#person`,
+                name: 'Virgile Bigaré',
+                url: `${SITE_URL}/`,
+                jobTitle: 'Full-Stack Developer',
+                email: 'mailto:virgile.bigare@gmail.com',
+                address: { '@type': 'PostalAddress', addressCountry: 'BE' },
+                worksFor: { '@type': 'Organization', name: 'Noshaq' },
+                alumniOf: { '@type': 'CollegeOrUniversity', name: 'HELMo' },
+                sameAs: [
+                  'https://github.com/virgill-e',
+                  'https://www.linkedin.com/in/virgile-bigar%C3%A9',
+                  'https://x.com/virgill_e',
+                  'https://www.instagram.com/virgill_e'
+                ],
+                knowsAbout: ['Web development', 'Mobile development', 'Vue.js', 'Nuxt', 'Tailwind CSS', 'Drizzle ORM', 'Flutter', 'Swift', 'Kotlin'],
+              },
             ],
-            email: 'virgile.bigare@gmail.com',
-            knowsAbout: ['Développement Web', 'Full-Stack', 'Applications Mobiles', 'JavaScript', 'Vue.js', 'Nuxt.js']
           })
         }
       ]

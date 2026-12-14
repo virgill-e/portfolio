@@ -4,18 +4,16 @@
 
     <div class="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-8">
       <!-- Spec sheet -->
-      <dl class="font-mono text-[11px] uppercase tracking-[0.14em] md:col-span-4">
-        <div v-for="row in spec" :key="row.label" class="spec-row">
-          <div class="spec-rule bp-rule" />
-          <div class="grid grid-cols-[7rem_1fr] gap-4 py-3">
-            <dt class="text-text-muted">{{ row.label }}</dt>
-            <dd class="flex items-center gap-2 normal-case tracking-[0.04em] text-text-primary">
-              <span v-if="row.live" class="live-dot" aria-hidden="true" />
-              {{ row.value }}
-            </dd>
-          </div>
+      <!-- Valid <dl>: each row is a <div> holding exactly one dt + dd. The hairlines
+           are pseudo-elements (scaled through --rule) so no stray nodes sit in the list. -->
+      <dl ref="specEl" class="spec font-mono text-[11px] uppercase tracking-[0.14em] md:col-span-4">
+        <div v-for="row in spec" :key="row.label" class="spec-row grid grid-cols-[7rem_1fr] gap-4 py-3">
+          <dt class="text-text-muted">{{ row.label }}</dt>
+          <dd class="flex items-center gap-2 normal-case tracking-[0.04em] text-text-primary">
+            <span v-if="row.live" class="live-dot" aria-hidden="true" />
+            {{ row.value }}
+          </dd>
         </div>
-        <div class="spec-rule bp-rule" />
       </dl>
 
       <!-- Statement: words light up as the paragraph scrolls through the viewport -->
@@ -47,14 +45,15 @@ const words = statement.split(' ')
 const leadWords = 3
 
 const sectionRef = ref<HTMLElement | null>(null)
+const specEl = ref<HTMLElement | null>(null)
 const statementRef = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | undefined
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   ctx = gsap.context(() => {
-    gsap.from('.spec-rule', {
-      scaleX: 0,
+    gsap.from([...gsap.utils.toArray<HTMLElement>('.spec-row'), specEl.value], {
+      '--rule': 0,
       duration: 1.1,
       stagger: 0.08,
       ease: 'expo.inOut',
@@ -83,6 +82,30 @@ onBeforeUnmount(() => ctx?.revert())
   letter-spacing: -0.02em;
   font-weight: 400;
   text-wrap: pretty;
+}
+
+/* Hairline above each row and below the last one, drawn in from the left (GSAP tweens --rule 0 → 1). */
+.spec,
+.spec-row {
+  position: relative;
+  --rule: 1;
+}
+.spec-row::before,
+.spec::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border-subtle);
+  transform: scaleX(var(--rule));
+  transform-origin: left center;
+}
+.spec-row::before {
+  top: 0;
+}
+.spec::after {
+  bottom: 0;
 }
 
 </style>
