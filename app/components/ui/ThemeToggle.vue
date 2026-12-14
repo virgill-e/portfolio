@@ -1,48 +1,15 @@
 <template>
   <button
+    type="button"
     @click="toggleTheme"
-    class="fixed bottom-8 right-8 z-[10000] w-14 h-14 rounded-full bg-text-primary text-bg-primary shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-300 group border border-border-subtle"
-    aria-label="Toggle theme"
+    class="bp-link inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-primary"
+    :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
   >
-    <div class="relative w-6 h-6">
-      <!-- Sun Icon -->
-      <svg 
-        v-if="!isDark"
-        xmlns="http://www.w3.org/2000/svg" 
-        viewBox="0 0 24 24" 
-        fill="none" 
-        stroke="currentColor" 
-        stroke-width="2" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        class="w-full h-full transform transition-all duration-500 rotate-0 scale-100"
-      >
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-      
-      <!-- Moon Icon -->
-      <svg 
-        v-else
-        xmlns="http://www.w3.org/2000/svg" 
-        viewBox="0 0 24 24" 
-        fill="none" 
-        stroke="currentColor" 
-        stroke-width="2" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        class="w-full h-full transform transition-all duration-500 rotate-0 scale-100"
-      >
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-    </div>
+    <svg class="theme-glyph" :class="{ 'is-dark': isDark }" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1" />
+      <path d="M6 0.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor" />
+    </svg>
+    <span>{{ isDark ? 'Dark' : 'Light' }}</span>
   </button>
 </template>
 
@@ -132,5 +99,12 @@ onMounted(() => {
 
 ::view-transition-new(root) {
   z-index: 9999;
+}
+
+.theme-glyph {
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.theme-glyph.is-dark {
+  transform: rotate(180deg);
 }
 </style>

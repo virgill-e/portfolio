@@ -1,55 +1,114 @@
-<script setup lang="ts">
-// Footer Section
-</script>
-
 <template>
-  <footer class="relative bg-transparent py-32 md:py-48 w-full flex flex-col items-center justify-center overflow-hidden z-20 border-t border-border-subtle mt-32">
+  <footer ref="root" class="relative w-full px-5 pb-8 pt-28 md:px-10 md:pt-40">
+    <div class="flex items-baseline justify-between pb-3 font-mono text-[11px] uppercase tracking-[0.14em]">
+      <p><span class="text-accent-primary">[05]</span> Contact</p>
+      <p class="flex items-center gap-2 text-text-muted"><span class="live-dot" aria-hidden="true" /> Open to work</p>
+    </div>
+    <div ref="ruleEl" class="bp-rule" />
 
-    <!-- Big statement -->
-    <h2 class="font-serif text-text-primary text-5xl md:text-7xl lg:text-[8rem] text-center mb-16 tracking-tighter leading-none px-4 selection:bg-text-primary selection:text-bg-primary group">
-      <span class="block italic text-text-secondary">Let's build</span>
-      <span class="block group-hover:text-text-primary transition-colors duration-500">something great</span>
+    <h2 ref="statementEl" class="statement mt-8 font-sans font-extrabold uppercase md:mt-12">
+      <span class="block overflow-hidden pt-[0.04em]"><span class="st-line block whitespace-nowrap">Let's build</span></span>
+      <span class="block overflow-hidden pt-[0.04em]"><span class="st-line block whitespace-nowrap text-accent-primary">something</span></span>
     </h2>
 
-    <div class="flex items-center gap-8 md:gap-12">
-      <!-- GitHub -->
-      <a href="https://github.com/virgill-e" target="_blank" class="text-text-muted hover:text-text-primary hover:-translate-y-1 transition-all duration-300" aria-label="GitHub">
-        <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-        </svg>
-      </a>
+    <div class="mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-7">
+        <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">Write to</p>
+        <a :href="`mailto:${email}`" class="bp-link email font-sans font-semibold">{{ email }}</a>
+      </div>
 
-      <!-- LinkedIn -->
-      <a href="https://www.linkedin.com/in/virgile-bigar%C3%A9/" target="_blank" class="text-text-muted hover:text-text-primary hover:-translate-y-1 transition-all duration-300" aria-label="LinkedIn">
-        <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-        </svg>
-      </a>
-
-      <!-- X / Twitter -->
-      <a href="https://x.com/virgill_e" target="_blank" class="text-text-muted hover:text-text-primary hover:-translate-y-1 transition-all duration-300" aria-label="X">
-        <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
-        </svg>
-      </a>
-
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/virgill_e/" target="_blank" class="text-text-muted hover:text-text-primary hover:-translate-y-1 transition-all duration-300" aria-label="Instagram">
-        <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </a>
-
-      <!-- Email -->
-      <a href="mailto:virgile.bigare@gmail.com" class="text-text-muted hover:text-text-primary hover:-translate-y-1 transition-all duration-300" aria-label="Email">
-        <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-      </a>
+      <div class="md:col-span-4 md:col-start-9">
+        <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">Elsewhere</p>
+        <ul class="font-mono text-[11px] uppercase tracking-[0.14em]">
+          <li v-for="s in socials" :key="s.label" class="border-t border-border-subtle last:border-b">
+            <a :href="s.href" target="_blank" rel="noopener" class="social flex items-center justify-between py-3">
+              <span><span class="text-text-muted">{{ s.code }}</span>&nbsp; {{ s.label }}</span>
+              <svg class="social-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <path d="M2 8 8 2M3 2h5v5" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
 
-    <div class="absolute bottom-8 text-text-muted font-sans tracking-widest uppercase text-xs">
-      © 2026 Virgile Bigaré
+    <div class="bp-rule mt-20 md:mt-28" />
+    <div class="flex flex-col gap-3 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted md:flex-row md:items-center md:justify-between">
+      <p>© 2026 Virgile Bigaré</p>
+      <p>Built with Nuxt, GSAP &amp; a hand-written WebGL shader</p>
+      <a href="#hero" class="bp-link self-start text-text-primary md:self-auto">Back to top ↑</a>
     </div>
+    <p class="mt-6 max-w-3xl font-mono text-[10px] leading-relaxed tracking-[0.06em] text-text-muted">
+      Background relief: Liège, BE — produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH
+      2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
+    </p>
   </footer>
 </template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import gsap from 'gsap'
+
+const email = 'virgile.bigare@gmail.com'
+const socials = [
+  { code: 'GH', label: 'GitHub', href: 'https://github.com/virgill-e' },
+  { code: 'IN', label: 'LinkedIn', href: 'https://www.linkedin.com/in/virgile-bigar%C3%A9/' },
+  { code: 'X', label: 'X / Twitter', href: 'https://x.com/virgill_e' },
+  { code: 'IG', label: 'Instagram', href: 'https://www.instagram.com/virgill_e/' },
+]
+
+const root = ref<HTMLElement | null>(null)
+const ruleEl = ref<HTMLElement | null>(null)
+const statementEl = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | undefined
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  ctx = gsap.context(() => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: root.value, start: 'top 75%', once: true }, defaults: { ease: 'expo.out' } })
+    tl.from(ruleEl.value, { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0)
+      .from('.st-line', { yPercent: 120, duration: 1.2, stagger: 0.1 }, 0.2)
+      .fromTo(statementEl.value, { '--wdth': 62 }, { '--wdth': 125, duration: 2, ease: 'expo.inOut' }, 0.2)
+  }, root.value!)
+})
+
+onBeforeUnmount(() => ctx?.revert())
+</script>
+
+<style scoped>
+/* "SOMETHING" at wdth 125 ≈ 7.7em wide (the widest line): sized to span the content width. */
+.statement {
+  --wdth: 125;
+  font-variation-settings: 'wdth' var(--wdth);
+  font-size: calc((100vw - 2.5rem) / 7.8);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+@media (min-width: 768px) {
+  .statement {
+    font-size: calc((100vw - 5rem) / 7.8);
+  }
+}
+
+.email {
+  font-size: clamp(1.5rem, 4.2vw, 3.75rem);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.social {
+  transition: color 0.3s ease, padding 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.social:hover,
+.social:focus-visible {
+  color: var(--color-accent-primary);
+  padding-left: 0.5rem;
+}
+.social-arrow {
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.social:hover .social-arrow {
+  transform: translate(2px, -2px);
+}
+</style>

@@ -1,196 +1,179 @@
 <template>
-  <nav 
-    ref="navRef" 
-    class="w-screen fixed top-0 left-0 right-0 z-[9999] flex justify-between items-center px-6 md:px-16 transition-all duration-500 font-sans md:text-sm tracking-widest uppercase text-text-primary"
-    :class="isScrolled ? 'bg-bg-primary/70 backdrop-blur-2xl border-b border-border-subtle py-5' : 'bg-transparent py-8 md:py-10'"
-    style="transform: translateZ(0); will-change: transform; -webkit-transform: translateZ(0);"
+  <header
+    ref="navRef"
+    class="fixed inset-x-0 top-0 z-[9999] font-mono text-[11px] uppercase tracking-[0.14em] text-text-primary transition-colors duration-500"
+    :class="isScrolled && !isMenuOpen ? 'bg-bg-primary/80 backdrop-blur-xl' : 'bg-transparent'"
   >
-    <!-- Hero / Title Link -->
-    <a
-      @click.prevent="scrollTo('hero')"
-      ref="heroLinkRef"
-      class="cursor-pointer relative z-50 hover:opacity-80 transition-opacity text-base md:text-lg font-serif italic tracking-normal normal-case font-bold"
-    >
-      Virgile Bigaré
-    </a>
-
-    <!-- Desktop Navigation Links -->
-    <ul class="hidden md:flex gap-10 items-center relative z-10">
-      <li v-for="item in navItems" :key="item.id">
-        <a
-          @click.prevent="scrollTo(item.id)"
-          :ref="el => { if(el) itemRefs[item.id] = el }"
-          class="cursor-pointer text-text-secondary hover:text-text-primary transition-colors"
-          :class="{ '!text-text-primary font-bold': activeId === item.id }"
-        >
-          {{ item.label }}
-        </a>
-      </li>
-    </ul>
-
-    <!-- Desktop Moving Underline (Hidden on Mobile) -->
-    <div 
-      ref="underlineRef"
-      class="hidden md:block absolute bottom-[20px] h-[1px] pointer-events-none transition-all duration-300 bg-text-primary"
-      :class="isScrolled ? 'bottom-[12px]' : 'bottom-[20px]'"
-    ></div>
-
-    <!-- Mobile Menu Button -->
-    <button 
-      @click="toggleMenu" 
-      class="md:hidden relative z-50 p-2 text-text-primary hover:opacity-80 transition-opacity"
-      aria-label="Toggle Menu"
-    >
-      <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" x2="20" y1="12" y2="12"/>
-        <line x1="4" x2="20" y1="6" y2="6"/>
-        <line x1="4" x2="20" y1="18" y2="18"/>
-      </svg>
-      <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 6 6 18"/>
-        <path d="m6 6 18 12"/>
-      </svg>
-    </button>
-
-    <!-- Mobile Menu Overlay -->
-    <div 
-      class="fixed inset-0 h-[100dvh] bg-bg-primary/95 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-12 md:hidden transition-all duration-500 ease-in-out"
-      :class="isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'"
-    >
-      <a 
-        v-for="item in navItems" 
-        :key="item.id"
-        @click.prevent="scrollTo(item.id)"
-        class="text-3xl font-serif text-text-secondary cursor-pointer hover:text-text-primary transition-colors relative group tracking-tight normal-case"
-        :class="{ 'text-text-primary italic': activeId === item.id }"
-      >
-        {{ item.label }}
-        <span 
-          class="absolute -bottom-3 left-1/2 -translate-x-1/2 h-[1px] bg-text-primary transition-all duration-300"
-          :class="activeId === item.id ? 'w-full' : 'w-0 group-hover:w-full'"
-        ></span>
+    <div class="grid grid-cols-12 items-center gap-4 px-5 pb-4 pt-5 md:px-10" :class="isScrolled ? 'md:pt-5' : 'md:pt-7'">
+      <a href="#hero" class="nav-fade relative z-[2] col-span-6 flex items-baseline gap-3 md:col-span-3" @click.prevent="scrollTo('hero')">
+        <span class="font-sans text-lg font-extrabold normal-case tracking-[-0.04em]">VB</span>
+        <span class="text-text-muted">Portfolio ©26</span>
       </a>
+
+      <nav class="nav-fade col-span-6 hidden gap-6 lg:flex xl:gap-8" aria-label="Primary">
+        <a
+          v-for="(item, i) in navItems"
+          :key="item.id"
+          :href="`#${item.id}`"
+          class="bp-link whitespace-nowrap"
+          :aria-current="activeId === item.id ? 'true' : undefined"
+          @click.prevent="scrollTo(item.id)"
+        >
+          <span :class="activeId === item.id ? 'text-accent-primary' : 'text-text-muted'">[0{{ i + 1 }}]</span> {{ item.label }}
+        </a>
+      </nav>
+
+      <div class="nav-fade relative z-[2] col-span-6 flex items-center justify-end gap-5 lg:col-span-3">
+        <span class="hidden items-center gap-3 xl:flex">
+          <span class="live-dot" aria-hidden="true" />
+          <span class="whitespace-nowrap text-text-muted tabular-nums" aria-label="Local time in Belgium">BE {{ clock }}</span>
+        </span>
+        <UiThemeToggle />
+        <button
+          type="button"
+          class="bp-link lg:hidden"
+          :aria-expanded="isMenuOpen"
+          aria-controls="mobile-menu"
+          @click="toggleMenu"
+        >
+          {{ isMenuOpen ? 'Close' : 'Menu' }}
+        </button>
+      </div>
     </div>
-  </nav>
+
+    <div class="relative">
+      <div ref="ruleRef" class="bp-rule" />
+      <div ref="progressRef" class="nav-progress" aria-hidden="true" />
+    </div>
+
+    <!-- Mobile menu (header drops its backdrop-filter while open so this fixed layer covers the viewport) -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-[1] flex flex-col justify-end bg-bg-primary px-5 pb-10 transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] lg:hidden"
+      :style="{ clipPath: isMenuOpen ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)' }"
+      :inert="!isMenuOpen"
+    >
+      <ul class="flex flex-col">
+        <li v-for="(item, i) in navItems" :key="item.id" class="border-t border-border-subtle">
+          <a
+            :href="`#${item.id}`"
+            class="flex items-baseline justify-between py-3 font-sans text-[clamp(2.25rem,11vw,4rem)] font-extrabold uppercase leading-none tracking-[-0.04em]"
+            :class="activeId === item.id ? 'text-accent-primary' : 'text-text-primary'"
+            @click.prevent="scrollTo(item.id)"
+          >
+            {{ item.label }}
+            <span class="font-mono text-[11px] font-normal tracking-[0.14em] text-text-muted">[0{{ i + 1 }}]</span>
+          </a>
+        </li>
+      </ul>
+      <p class="mt-8 flex items-center gap-3 text-text-muted">
+        <span class="live-dot" aria-hidden="true" /> BE {{ clock }}
+      </p>
+    </div>
+  </header>
 </template>
 
-<script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
-
-const navRef = ref(null)
-const heroLinkRef = ref(null)
-const underlineRef = ref(null)
-const itemRefs = ref({})
-const isMenuOpen = ref(false)
-const isScrolled = ref(false)
-
-const activeId = ref('hero')
 
 const navItems = [
   { label: 'About', id: 'about-me' },
   { label: 'Education', id: 'education' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Contact', id: 'contact' }
+  { label: 'Work', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
 ]
+
+const navRef = ref<HTMLElement | null>(null)
+const ruleRef = ref<HTMLElement | null>(null)
+const progressRef = ref<HTMLElement | null>(null)
+const isMenuOpen = ref(false)
+const isScrolled = ref(false)
+const activeId = ref('hero')
+const clock = ref('--:--:--')
+
+const timeFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Brussels', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+})
+
+const setScrollLock = (locked: boolean) => {
+  document.documentElement.style.overflow = locked ? 'hidden' : ''
+  document.body.style.overflow = locked ? 'hidden' : ''
+}
 
 const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
-  if (isMenuOpen.value) {
-    document.body.style.overflow = 'hidden'
-    document.documentElement.style.overflow = 'hidden'
-  } else {
-    document.body.style.overflow = ''
-    document.documentElement.style.overflow = ''
-  }
+  setScrollLock(isMenuOpen.value)
 }
 
-const scrollTo = (id) => {
-  if (isMenuOpen.value) {
-    toggleMenu()
-  }
-  const element = document.getElementById(id)
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' })
-  }
+const scrollTo = (id: string) => {
+  if (isMenuOpen.value) toggleMenu()
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 }
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 50
-  requestAnimationFrame(updateUnderline)
+const onScroll = () => {
+  isScrolled.value = window.scrollY > 40
+}
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isMenuOpen.value) toggleMenu()
 }
 
-const updateUnderline = () => {
-  if (!underlineRef.value || !navRef.value) return
-  
-  const style = window.getComputedStyle(underlineRef.value)
-  if (style.display === 'none') return
-
-  let target = null
-  if (activeId.value === 'hero') {
-    // Hide underline on hero section
-    gsap.to(underlineRef.value, { width: 0, duration: 0.3 })
-    return
-  } else {
-    target = itemRefs.value[activeId.value]
-  }
-
-  if (target) {
-    const navRect = navRef.value.getBoundingClientRect()
-    const targetRect = target.getBoundingClientRect()
-
-    const left = targetRect.left - navRect.left
-    const width = targetRect.width
-
-    gsap.to(underlineRef.value, {
-      left: left,
-      width: width,
-      duration: 0.5,
-      ease: "power3.out"
-    })
-  }
-}
-
-let observer = null
+let observer: IntersectionObserver | null = null
+let clockTimer: ReturnType<typeof setInterval> | undefined
+let ctx: gsap.Context | undefined
 
 onMounted(() => {
-  setTimeout(updateUnderline, 100)
-  
-  window.addEventListener('scroll', handleScroll, { passive: true })
+  const tick = () => (clock.value = timeFmt.format(new Date()))
+  tick()
+  clockTimer = setInterval(tick, 1000)
 
-  const options = {
-    root: null,
-    rootMargin: '-40% 0px -60% 0px',
-    threshold: 0
-  }
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
 
-  observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        activeId.value = entry.target.id
-      }
-    })
-  }, options)
-
-  const ids = ['hero', ...navItems.map(item => item.id)]
-  ids.forEach(id => {
+  observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (activeId.value = e.target.id)),
+    { rootMargin: '-40% 0px -60% 0px' },
+  )
+  ;['hero', ...navItems.map((i) => i.id)].forEach((id) => {
     const el = document.getElementById(id)
-    if (el) observer.observe(el)
+    if (el) observer!.observe(el)
   })
-  
-  window.addEventListener('resize', updateUnderline)
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ctx = gsap.context(() => {
+    gsap.to(progressRef.value, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
+    })
+    if (reduce) return
+    gsap.from(ruleRef.value, { scaleX: 0, duration: 1.4, ease: 'expo.inOut', delay: 0.1 })
+    gsap.from('.nav-fade', { opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power1.out', delay: 0.5 })
+  }, navRef.value!)
 })
 
-onUnmounted(() => {
-  if (observer) observer.disconnect()
-  window.removeEventListener('scroll', handleScroll)
-  window.removeEventListener('resize', updateUnderline)
-  document.body.style.overflow = ''
-  document.documentElement.style.overflow = ''
-})
-
-watch(activeId, () => {
-  updateUnderline()
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  clearInterval(clockTimer)
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKey)
+  setScrollLock(false)
+  ctx?.revert()
 })
 </script>
+
+<style scoped>
+.nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--color-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+</style>

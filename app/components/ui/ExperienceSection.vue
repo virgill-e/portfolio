@@ -1,144 +1,82 @@
 <template>
-  <section ref="sectionRef" id="experience" class="w-full min-h-app-screen bg-transparent py-32 relative overflow-hidden">
-    <div class="w-full max-w-7xl mx-auto px-6 md:px-16 flex flex-col relative z-10">
+  <section ref="sectionRef" class="relative w-full px-5 py-28 md:px-10 md:py-40">
+    <UiSectionHeader index="03" label="Professional" title="Experience" :meta="`${items.length} entries`" />
 
-      <!-- Title -->
-      <div class="mb-24 flex items-end justify-between border-b border-border-subtle pb-8">
-        <h2 ref="titleRef" class="text-5xl md:text-8xl font-serif font-bold text-text-primary tracking-tighter whitespace-nowrap translate-y-full opacity-0">
-          Experience
-        </h2>
-        <span class="hidden md:block text-text-muted font-sans tracking-widest uppercase text-sm">
-          02 // Professional
-        </span>
-      </div>
+    <UiExperienceCalendar :periods="periods" />
 
-      <!-- Experience Cards -->
-      <div class="flex flex-col gap-16 md:gap-32">
-        <div
-          v-for="(item, index) in experienceItems"
-          :key="index"
-          class="experience-card group w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-start relative"
-        >
-          <span class="exp-ghost-index hidden lg:block" aria-hidden="true">{{ pad(index + 1) }}</span>
-
-          <!-- Date / Meta (Col 1-3) -->
-          <div class="col-span-1 md:col-span-3 flex flex-col pt-2 relative z-10">
-            <span class="font-sans text-xs md:text-sm tracking-widest uppercase text-text-muted border-l border-border-subtle pl-4 py-1 mb-4">
-              {{ item.date }}
-            </span>
+    <ol>
+      <li v-for="(item, i) in items" :key="item.role" class="ledger-row">
+        <div class="ledger-rule bp-rule" />
+        <div class="ledger-body grid grid-cols-1 items-start gap-4 py-7 md:grid-cols-12 md:gap-8 md:py-10">
+          <p class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted md:col-span-2 md:pt-3">
+            <span class="text-accent-primary">{{ String(i + 1).padStart(2, '0') }}</span>&nbsp;
+            <span v-if="item.current" class="live-dot" aria-hidden="true" />
+            {{ item.date }}
+          </p>
+          <div class="flex items-start gap-5 md:col-span-6">
+            <img
+              :src="item.image"
+              :alt="`${item.company} logo`"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
+              class="exp-logo mt-1 h-10 w-10 shrink-0 object-contain md:h-12 md:w-12"
+            />
+            <h3 class="ledger-title font-sans font-extrabold uppercase">
+              {{ item.company }}
+              <span class="mt-2 block font-mono text-[11px] font-normal tracking-[0.14em] text-text-secondary">— {{ item.role }}</span>
+            </h3>
           </div>
-
-          <!-- Content (Col 4-12) -->
-          <div class="col-span-1 md:col-span-9 flex flex-col md:flex-row gap-8 items-start relative z-10">
-
-            <!-- Logo -->
-            <div class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 flex items-start justify-start group-hover:scale-105 transition-transform duration-500 ease-out grayscale group-hover:grayscale-0">
-              <img :src="item.image" :alt="item.title" loading="lazy" decoding="async" width="96" height="96" class="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity" />
-            </div>
-
-            <!-- Details -->
-            <div class="flex flex-col">
-              <h3 class="font-serif text-3xl sm:text-4xl md:text-5xl text-text-secondary mb-6 tracking-tight group-hover:text-text-primary transition-colors duration-300">
-                {{ item.title }}
-              </h3>
-              <p class="font-sans text-xl md:text-2xl text-text-muted font-light leading-relaxed max-w-2xl">
-                {{ item.description }}
-              </p>
-            </div>
-
-          </div>
+          <p class="text-base text-text-secondary md:col-span-4 md:pt-3 md:text-right md:text-lg">{{ item.description }}</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
+    <div class="ledger-rule bp-rule" />
   </section>
 </template>
 
-<script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import noshaqLogo from '@/assets/images/Noshaq.png'
+import type { CalendarPeriod } from './ExperienceCalendar.vue'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const sectionRef = ref(null)
-const titleRef = ref(null)
-const pad = (n) => String(n).padStart(2, '0')
-
-const experienceItems = [
-  {
-    date: 'February 2025 — May 2025',
-    title: 'Noshaq - Internship',
-    description: 'Mobile development in Flutter.',
-    image: noshaqLogo
-  },
-  {
-    date: 'July 2025 — Now',
-    title: 'Noshaq - Employee',
-    description: 'IT Support',
-    image: noshaqLogo
-  }
+const items = [
+  { date: 'Jun 2025 — Now', company: 'Noshaq', role: 'Employee', description: 'IT Support', image: noshaqLogo, current: true },
+  { date: 'Feb — May 2025', company: 'Noshaq', role: 'Internship', description: 'Mobile development in Flutter.', image: noshaqLogo },
 ]
 
-let ctx;
+const periods: CalendarPeriod[] = [
+  { label: 'Internship', start: '2025-02-10', end: '2025-05-23', tone: 'soft' },
+  { label: 'Employee', start: '2025-06-23', end: null, tone: 'full' },
+]
+
+const sectionRef = ref<HTMLElement | null>(null)
+let ctx: gsap.Context | undefined
 
 onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   ctx = gsap.context(() => {
-
-    // Title Animation
-    gsap.to(titleRef.value, {
-      scrollTrigger: {
-        trigger: sectionRef.value,
-        start: 'top 70%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 0,
-      opacity: 1,
-      duration: 1,
-      ease: 'power4.out'
+    gsap.utils.toArray<HTMLElement>('.ledger-row').forEach((row) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } })
+      tl.from(row.querySelector('.ledger-rule'), { scaleX: 0, duration: 1.1, ease: 'expo.inOut' })
+        .from(row.querySelector('.ledger-body')!.children, { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.3)
     })
-
-    // Cards Animation
-    const cards = gsap.utils.toArray('.experience-card')
-    cards.forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-      })
-    })
-
-  }, sectionRef.value)
+  }, sectionRef.value!)
 })
 
-onUnmounted(() => {
-  ctx && ctx.revert()
-})
+onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <style scoped>
-.exp-ghost-index {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 0;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  font-weight: 700;
-  font-size: clamp(4rem, 8vw, 8rem);
-  line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.04;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
+.exp-logo {
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.4s ease, opacity 0.4s ease;
 }
-
-.experience-card:hover .exp-ghost-index {
-  opacity: 0.08;
+.ledger-row:hover .exp-logo {
+  filter: none;
+  opacity: 1;
 }
 </style>
