@@ -84,8 +84,11 @@ const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short' })
 const fmt = (d: Date) => dateFmt.format(d)
 const pad3 = (n: number) => String(n).padStart(3, '0')
 
-const now = new Date()
-const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+// "Today" in Belgium, not in the runtime's zone: the page is server-rendered
+// (UTC container) then hydrated in the visitor's browser, and both must agree.
+const today = parse(
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()),
+)
 const first = props.periods.map((p) => parse(p.start)).reduce((a, b) => (a < b ? a : b))
 const gridStart = addDays(first, -((first.getDay() + 6) % 7)) // Monday on/before the first day
 

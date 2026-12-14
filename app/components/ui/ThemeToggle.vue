@@ -3,13 +3,13 @@
     type="button"
     @click="toggleTheme"
     class="bp-link inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-primary"
-    :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
   >
     <svg class="theme-glyph" :class="{ 'is-dark': isDark }" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
       <circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1" />
       <path d="M6 0.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor" />
     </svg>
-    <span>{{ isDark ? 'Dark' : 'Light' }}</span>
+    <!-- Accessible name starts with the visible word (WCAG 2.5.3 label in name). -->
+    <span>{{ isDark ? 'Dark' : 'Light' }}</span><span class="sr-only"> theme, switch to {{ isDark ? 'light' : 'dark' }}</span>
   </button>
 </template>
 

@@ -89,8 +89,8 @@ Two grades driven by the same roles (`--bg-*`, `--text-*`, `--accent-primary`, `
 
 ## 3. Typography
 
-- **Archivo** (variable: `wdth` 62–125, `wght` 300–900), loaded from Google Fonts in `nuxt.config.ts`, exposed as `--font-sans`.
-- **JetBrains Mono** (400/500), exposed as `--font-mono`.
+- **Archivo** (variable: `wdth` 62–125, `wght` 300–900), self-hosted via Fontsource (`@fontsource-variable/archivo/wdth.css`, listed in `nuxt.config.ts` `css`), exposed as `--font-sans`.
+- **JetBrains Mono** (400/500, latin subset), self-hosted via `@fontsource/jetbrains-mono`, exposed as `--font-mono`.
 
 Hierarchy
 - **Display** (hero name, footer statement, error code): 800, uppercase, `wdth 125`, sized to fill the content width (`font-size` computed from the measured em-width of the longest line), capped by viewport height.

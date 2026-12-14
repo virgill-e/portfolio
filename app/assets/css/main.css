@@ -14,7 +14,7 @@
     --color-border-subtle: var(--border-subtle);
 
     /* Archivo carries a width axis (wdth 62–125) used by the display type. */
-    --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
