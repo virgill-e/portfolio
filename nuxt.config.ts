@@ -5,6 +5,10 @@ const SITE_URL = 'https://virgill-e.com'
 const SITE_TITLE = 'Virgile Bigaré — Full-Stack Developer in Belgium'
 const SITE_DESCRIPTION =
   'Portfolio of Virgile Bigaré, full-stack developer in Belgium: web and mobile apps built with Nuxt, Vue and Flutter, crafted down to the interface and motion.'
+// Runs in <head> before first paint: the visitor's last explicit choice (localStorage) wins,
+// otherwise the OS/browser setting. Sets an explicit class so CSS, the shader and the Game of
+// Life (which observe <html class>) all agree from the first frame. Keep in sync with ThemeToggle.vue.
+const THEME_INIT = `(function(){try{var e=document.documentElement,s=localStorage.getItem('theme'),d=s==='dark'||(s!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),t=d?'dark':'light';e.classList.remove('dark','light');e.classList.add(t);e.setAttribute('data-theme',t);e.style.colorScheme=t}catch(_){}})()`
 const OG_IMAGE_ALT = 'Virgile Bigaré, full-stack developer — contour map of Liège, Belgium'
 
 
@@ -76,6 +80,7 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
       script: [
+        { key: 'theme-init', innerHTML: THEME_INIT, tagPosition: 'head' },
         {
           type: 'application/ld+json',
           innerHTML: JSON.stringify({
