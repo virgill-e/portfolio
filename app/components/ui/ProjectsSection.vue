@@ -90,6 +90,8 @@ import clove from '../../assets/images/clove/mockup Clove.webp'
 import toomanycookies from '../../assets/images/toomanycookies/mockup too many cookies.webp'
 import tvtime from '../../assets/images/tv-time/mockup.mp4'
 import melos from '../../assets/images/melos/mockup-melos.webp'
+import shinyDex from '../../assets/images/pokemmo-shiny-dex/mockup-shiny-dex.webp'
+import vellyfin from '../../assets/images/vellyfin/mockup-vellyfin.webp'
 
 interface Project {
   title: string
@@ -100,6 +102,13 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    title: 'Vellyfin',
+    description: 'Vellyfin is a desktop Jellyfin client for macOS and Windows. It browses movies and series from your own server, downloads them for offline viewing and keeps watch progress in sync. New versions install themselves when the app opens.',
+    images: [vellyfin],
+    tags: ['Tauri', 'Nuxt 4', 'Rust'],
+    link: 'https://github.com/virgill-e/Vellyfin',
+  },
   {
     title: 'Melos',
     description: 'Melos is a living-room blind test built on your own Spotify music. A computer plays the tracks through the Spotify Web Playback SDK while players join by scanning a QR code and use their phones as buzzers over the local Wi-Fi, with real-time scoring and forgiving answer matching.',
@@ -141,6 +150,13 @@ const projects: Project[] = [
     images: [toomanycookies],
     tags: ['html', 'css', 'javascript'],
     link: 'https://github.com/virgill-e/too_many_cookies',
+  },
+  {
+    title: 'PokeMMO Shiny Dex',
+    description: 'PokeMMO Shiny Dex helps PokeMMO players plan their shiny hunts. It lists every horde and wild encounter grouped by zone, with per-season and time-of-day rates, and filters by horde size, region, type, EV yield and location. Favorites, shareable filter URLs and a French/English interface included.',
+    images: [shinyDex],
+    tags: ['Nuxt 4', 'Tailwind', 'Python'],
+    link: 'https://pokemmo.virgill-e.com/',
   },
   {
     title: 'PIkémon',
