@@ -17,7 +17,7 @@
         <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
           <span class="text-accent-primary">[{{ pad(i + 1) }}]</span>&nbsp; fig. {{ pad(i + 2) }}
         </p>
-        <h3 class="plate-title font-sans font-extrabold uppercase">{{ project.title }}</h3>
+        <h3 class="plate-title font-sans font-extrabold uppercase" :class="{ 'plate-title--long': longestWord(project.title) > 8 }">{{ project.title }}</h3>
         <p class="max-w-md text-base leading-relaxed text-text-secondary">{{ project.description }}</p>
         <ul v-if="project.tags.length" class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.12em]" aria-label="Technologies">
           <li v-for="tag in project.tags" :key="tag" class="border border-border-subtle px-2 py-1 text-text-secondary">{{ tag }}</li>
@@ -92,6 +92,7 @@ import tvtime from '../../assets/images/tv-time/mockup.mp4'
 import melos from '../../assets/images/melos/mockup-melos.webp'
 import shinyDex from '../../assets/images/pokemmo-shiny-dex/mockup-shiny-dex.webp'
 import vellyfin from '../../assets/images/vellyfin/mockup-vellyfin.webp'
+import book2word from '../../assets/images/book2word/mockup-book2word.webp'
 
 interface Project {
   title: string
@@ -102,6 +103,13 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    title: 'book2word',
+    description: 'book2word adapts books for visually impaired readers. It turns a PDF book into a Word document where each page becomes a clean image, with the text printed on it removed, followed by that text. Built for an association that supports visually impaired people, it runs entirely offline from a simple page in the browser.',
+    images: [book2word],
+    tags: ['Python', 'OpenCV', 'EasyOCR'],
+    link: 'https://github.com/virgill-e/book2word',
+  },
   {
     title: 'Vellyfin',
     description: 'Vellyfin is a desktop Jellyfin client for macOS and Windows. It browses movies and series from your own server, downloads them for offline viewing and keeps watch progress in sync. New versions install themselves when the app opens.',
@@ -180,6 +188,8 @@ const isVideo = (src?: string) => !!src && /\.(mp4|webm|ogg)$/i.test(src.split(/
 const hasMedia = (p: Project) => p.images.length > 0
 const hasLink = (p: Project) => !!p.link && p.link !== '#'
 const host = (url: string) => new URL(url).host.replace(/^www\./, '')
+// Length of the longest unbreakable word: a title like "book2word" cannot wrap, so it is sized to fit its column.
+const longestWord = (title: string) => Math.max(...title.split(/\s+/).map(w => w.length))
 const isGithub = (p: Project) => host(p.link) === 'github.com'
 const shipped = projects.filter(hasMedia)
 const frameClass = (p: Project) =>
@@ -224,11 +234,20 @@ onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <style scoped>
+.plate-meta {
+  container-type: inline-size;
+}
+
 .plate-title {
   font-size: clamp(2.5rem, 5vw, 5rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+/* A single long word (≈ 6.6em wide for 9 letters) would overflow the column: scale it to fit. */
+.plate-title--long {
+  font-size: min(clamp(2.5rem, 5vw, 5rem), 14.5cqi);
 }
 
 .plate-crop {

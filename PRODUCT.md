@@ -25,7 +25,7 @@ Creative attention to detail — a developer who treats interface and motion as 
 - Primary and secondary CTA: Explore the work (scroll into the projects section) is primary; social/contact links (email, GitHub, LinkedIn, X, Instagram) in the footer are the secondary, low-friction fallback.
 - The line a visitor remembers after 10 seconds: this person sweats the visual and motion details most developers skip.
 - Belief ladder: (1) this feels hand-crafted, not templated; (2) the projects on show prove real technical range; (3) following up (a link, an email) is worth doing.
-- Proof on hand: the shipped project case studies already in the projects section (Noshaq, Vellyfin, PokeMMO Shiny Dex, PIkemon, qairn mobile, vidiledger, Clove, too many cookies, tv-time).
+- Proof on hand: the shipped project case studies already in the projects section (Noshaq, book2word, Vellyfin, PokeMMO Shiny Dex, PIkemon, qairn mobile, vidiledger, Clove, too many cookies, tv-time).
 
 ## Brand Personality
 

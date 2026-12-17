@@ -35,7 +35,7 @@
       <div class="grid grid-cols-12 items-center gap-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] md:py-4">
         <a href="#projects" class="bp-cta bp-fade col-span-8 md:col-span-4">
           <span class="relative z-10">Explore the work</span>
-          <span class="relative z-10 text-text-muted bp-cta-count">(09)</span>
+          <span class="relative z-10 text-text-muted bp-cta-count">(10)</span>
           <svg class="bp-cta-arrow relative z-10" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M6 1v10M1.5 6.5 6 11l4.5-4.5" stroke="currentColor" stroke-width="1.25" />
           </svg>
