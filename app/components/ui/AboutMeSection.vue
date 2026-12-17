@@ -57,7 +57,7 @@ onMounted(() => {
       duration: 1.1,
       stagger: 0.08,
       ease: 'expo.inOut',
-      scrollTrigger: { trigger: '.spec-row', start: 'top 85%', once: true },
+      scrollTrigger: { trigger: '.spec-row', start: 'top 85%', toggleActions: 'play none none none' },
     })
     gsap.fromTo(
       '.word',

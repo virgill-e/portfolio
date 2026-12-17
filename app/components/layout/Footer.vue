@@ -66,7 +66,7 @@ let ctx: gsap.Context | undefined
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   ctx = gsap.context(() => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: root.value, start: 'top 75%', once: true }, defaults: { ease: 'expo.out' } })
+    const tl = gsap.timeline({ scrollTrigger: { trigger: root.value, start: 'top 75%', toggleActions: 'play none none none' }, defaults: { ease: 'expo.out' } })
     tl.from(ruleEl.value, { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0)
       .from('.st-line', { yPercent: 120, duration: 1.2, stagger: 0.1 }, 0.2)
       .fromTo(statementEl.value, { '--wdth': 62 }, { '--wdth': 125, duration: 2, ease: 'expo.inOut' }, 0.2)

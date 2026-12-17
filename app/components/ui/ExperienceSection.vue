@@ -59,7 +59,7 @@ onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   ctx = gsap.context(() => {
     gsap.utils.toArray<HTMLElement>('.ledger-row').forEach((row) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', toggleActions: 'play none none none' } })
       tl.from(row.querySelector('.ledger-rule'), { scaleX: 0, duration: 1.1, ease: 'expo.inOut' })
         .from(row.querySelector('.ledger-body')!.children, { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.3)
     })

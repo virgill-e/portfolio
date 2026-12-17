@@ -211,7 +211,7 @@ onMounted(() => {
       const media = plate.querySelector<HTMLElement>('.plate-media')
 
       // Scan reveal: the frame is uncovered top→bottom behind an accent scan line.
-      const tl = gsap.timeline({ scrollTrigger: { trigger: plate, start: 'top 75%', once: true } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: plate, start: 'top 75%', toggleActions: 'play none none none' } })
       tl.from(plate.querySelector('.plate-rule'), { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0)
         .from(plate.querySelector('.plate-meta')!.children, { y: 24, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 0.2)
         .fromTo(frame, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut' }, 0.25)

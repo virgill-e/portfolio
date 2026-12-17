@@ -184,6 +184,7 @@ let counter: gsap.core.Tween | null = null
 let doneTimer: ReturnType<typeof setTimeout> | undefined
 
 const play = () => {
+  if (playing.value) return
   playing.value = true
   const o = { d: 0 }
   counter = gsap.to(o, {
@@ -211,7 +212,11 @@ onMounted(() => {
     done.value = true
     return
   }
-  st = ScrollTrigger.create({ trigger: root.value, start: 'top 75%', once: true, onEnter: play })
+  // No `once: true` here or on any trigger of the page: on a reload restored below a section,
+  // triggers already past their start fire and kill themselves while GSAP is still looping over
+  // its trigger list during create(), which throws ("reading 'end'") and shows the error page.
+  // play() guards against running twice instead.
+  st = ScrollTrigger.create({ trigger: root.value, start: 'top 75%', onEnter: play })
 })
 
 onBeforeUnmount(() => {

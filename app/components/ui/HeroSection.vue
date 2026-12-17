@@ -100,6 +100,8 @@ onMounted(async () => {
 
   // Width-axis animation needs the real font metrics; don't wait forever though.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))])
+  // The component may have been unmounted during the wait: its refs are null by then.
+  if (!root.value) return
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const lines = roleEls.value
