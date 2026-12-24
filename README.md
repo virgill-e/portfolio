@@ -10,7 +10,7 @@
 
 **A cinematic, editorial developer portfolio built on scroll-driven reveals.**
 
-[virgill-e.com](https://virgill-e.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/virgile-bigar%C3%A9/) &nbsp;·&nbsp; [GitHub](https://github.com/virgill-e) &nbsp;·&nbsp; [X](https://x.com/virgill_e) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/virgill_e/)
+[virgill-e.be](https://virgill-e.be) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/virgile-bigar%C3%A9/) &nbsp;·&nbsp; [GitHub](https://github.com/virgill-e) &nbsp;·&nbsp; [X](https://x.com/virgill_e) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/virgill_e/)
 
 <br>
 
@@ -149,5 +149,5 @@ Dockerfile        production image, runs as the node user
 <br>
 
 <div align="center">
-  <sub>Designed and built by <a href="https://virgill-e.com">Virgile Bigaré</a> in Belgium.</sub>
+  <sub>Designed and built by <a href="https://virgill-e.be">Virgile Bigaré</a> in Belgium.</sub>
 </div>

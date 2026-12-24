@@ -129,14 +129,14 @@ const projects: Project[] = [
     description: 'TV-time is a web application for tracking and managing your favorite TV shows. It allows users to keep track of the shows they are watching, the episodes they have seen, and the shows they want to watch in the future.',
     images: [tvtime],
     tags: ['Nuxt 4', 'Tailwind', 'Drizzle ORM'],
-    link: 'https://tv.virgill-e.com/',
+    link: 'https://tv.virgill-e.be/',
   },
   {
     title: 'Vidi Ledger',
     description: 'Vidi Ledger is a full-stack web application for personal financial management, allowing users to track their expenses, and investments through a web interface.',
     images: [mockupvidiledger],
     tags: ['Nuxt 4', 'Tailwind', 'Drizzle ORM'],
-    link: 'https://vidi-ledger.virgill-e.com/',
+    link: 'https://vidi-ledger.virgill-e.be/',
   },
   {
     title: 'Clove',
@@ -164,7 +164,7 @@ const projects: Project[] = [
     description: 'PokeMMO Shiny Dex helps PokeMMO players plan their shiny hunts. It lists every horde and wild encounter grouped by zone, with per-season and time-of-day rates, and filters by horde size, region, type, EV yield and location. Favorites, shareable filter URLs and a French/English interface included.',
     images: [shinyDex],
     tags: ['Nuxt 4', 'Tailwind', 'Python'],
-    link: 'https://pokemmo.virgill-e.com/',
+    link: 'https://pokemmo.virgill-e.be/',
   },
   {
     title: 'PIkémon',

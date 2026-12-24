@@ -1,7 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { ViteMinifyPlugin } from 'vite-plugin-minify';
 
-const SITE_URL = 'https://virgill-e.com'
+const SITE_URL = 'https://virgill-e.be'
 const SITE_TITLE = 'Virgile Bigaré — Full-Stack Developer in Belgium'
 const SITE_DESCRIPTION =
   'Portfolio of Virgile Bigaré, full-stack developer in Belgium: web and mobile apps built with Nuxt, Vue and Flutter, crafted down to the interface and motion.'

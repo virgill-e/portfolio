@@ -1,4 +1,4 @@
 User-Agent: *
 Disallow:
 
-Sitemap: https://virgill-e.com/sitemap.xml
+Sitemap: https://virgill-e.be/sitemap.xml
